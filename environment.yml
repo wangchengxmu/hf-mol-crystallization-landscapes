@@ -1,0 +1,11 @@
+name: hf-mol-landscapes
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.5
+  - matplotlib=3.10.0
+  - numpy=2.1.3
+  - pandas=2.2.3
+  - pillow=11.1.0
+  - scikit-learn=1.6.1
+  - scipy=1.15.3

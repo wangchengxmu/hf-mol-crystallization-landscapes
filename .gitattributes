@@ -1,0 +1,12 @@
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf
+
+# Frozen scientific inputs are checksum-addressed and must retain exact bytes.
+*.csv -text
+*.cif -text
+*.png binary
+*.tif binary

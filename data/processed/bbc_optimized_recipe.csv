@@ -1,0 +1,2 @@
+sample_id,linker,water_fraction,hf_fraction,linker_fraction,formic_acid_fraction,tea_fraction,recipe_unit_volume_mL,reaction_plug_volume_mL,reaction_time_min,temperature_C,pxrd_class,water_mM,hf_mM,linker_mM,formic_acid_M,tea_mM
+Hf-BBC-optimized,BBC,0.162722,0.098223,0.546803,0.100289,0.091964,1.0,3.0,21,110,target_phase,9040.111111118344,2.2984182,4.1010225,2.1802828599999997,91.964

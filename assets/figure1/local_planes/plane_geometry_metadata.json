@@ -1,0 +1,12 @@
+{
+  "sbu_OCO_vs_connection_plane_deg": 51.62253472204861,
+  "mol_terminal_benzoate_vs_central_plane_deg": 51.39086641785154,
+  "node_source": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\reference_sbu_six_sites\\hf6_six_site_51p4_proxy.pdb",
+  "mol_source": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\btb_hf6_mol_c3_patch.pdb",
+  "plane_definitions": {
+    "connection_plane": "plane through six bound carboxylate C atoms",
+    "carboxylate_plane": "plane through carboxylate C/O/O",
+    "mol_central_plane": "best-fit plane through BTB central ring",
+    "mol_benzoate_plane": "best-fit plane through one terminal ring"
+  }
+}

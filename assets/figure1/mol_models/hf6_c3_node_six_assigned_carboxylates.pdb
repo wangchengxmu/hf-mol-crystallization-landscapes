@@ -1,0 +1,64 @@
+REMARK central node extracted from idealized BTB finite layer model
+REMARK six carboxylates have assigned O-Hf connections
+REMARK not a crystallographic refinement
+HETATM    1 Hf1  MOL A   1      -1.023   1.771  -1.398  1.00  0.00          Hf
+HETATM    2 Hf2  MOL A   1       1.023  -1.771   1.398  1.00  0.00          Hf
+HETATM    3 Hf3  MOL A   1       1.021   1.755   1.440  1.00  0.00          Hf
+HETATM    4 Hf4  MOL A   1       2.031   0.007  -1.440  1.00  0.00          Hf
+HETATM    5 Hf5  MOL A   1      -1.021  -1.755  -1.440  1.00  0.00          Hf
+HETATM    6 Hf6  MOL A   1      -2.031  -0.007   1.440  1.00  0.00          Hf
+HETATM    7 C7   MOL A  20       5.122   2.990   0.044  1.00  0.00           C
+HETATM    8 C8   MOL A  20       3.857   2.227  -0.000  1.00  0.00           C
+HETATM    9 O9   MOL A  20       3.000   2.546   0.884  1.00  0.00           O
+HETATM   10 O10  MOL A  20       3.705   1.325  -0.884  1.00  0.00           O
+HETATM   11 C11  MOL A  21      -0.063   5.892   0.081  1.00  0.00           C
+HETATM   12 C12  MOL A  21      -0.091   4.415   0.038  1.00  0.00           C
+HETATM   13 O13  MOL A  21      -0.735   3.864  -0.853  1.00  0.00           O
+HETATM   14 O14  MOL A  21       0.700   3.893   0.934  1.00  0.00           O
+HETATM   15 C15  MOL A  22      -5.071   3.000   0.082  1.00  0.00           C
+HETATM   16 C16  MOL A  22      -3.778   2.287   0.038  1.00  0.00           C
+HETATM   17 O17  MOL A  22      -3.722   1.340   0.934  1.00  0.00           O
+HETATM   18 O18  MOL A  22      -2.979   2.569  -0.853  1.00  0.00           O
+HETATM   19 C19  MOL A  23      -5.150  -2.941  -0.043  1.00  0.00           C
+HETATM   20 C20  MOL A  23      -3.857  -2.227  -0.000  1.00  0.00           C
+HETATM   21 O21  MOL A  23      -3.705  -1.325   0.884  1.00  0.00           O
+HETATM   22 O22  MOL A  23      -3.000  -2.546  -0.884  1.00  0.00           O
+HETATM   23 C23  MOL A  24       0.118  -5.892  -0.081  1.00  0.00           C
+HETATM   24 C24  MOL A  24       0.091  -4.415  -0.038  1.00  0.00           C
+HETATM   25 O25  MOL A  24      -0.700  -3.893  -0.934  1.00  0.00           O
+HETATM   26 O26  MOL A  24       0.735  -3.864   0.853  1.00  0.00           O
+HETATM   27 C27  MOL A  25       5.043  -3.049  -0.081  1.00  0.00           C
+HETATM   28 C28  MOL A  25       3.778  -2.287  -0.038  1.00  0.00           C
+HETATM   29 O29  MOL A  25       2.979  -2.569   0.853  1.00  0.00           O
+HETATM   30 O30  MOL A  25       3.722  -1.340  -0.934  1.00  0.00           O
+CONECT    1   13
+CONECT    1   18
+CONECT    2   26
+CONECT    2   29
+CONECT    3    9
+CONECT    3   14
+CONECT    4   10
+CONECT    4   30
+CONECT    5   22
+CONECT    5   25
+CONECT    6   17
+CONECT    6   21
+CONECT    7    8
+CONECT    8    9
+CONECT    8   10
+CONECT   11   12
+CONECT   12   13
+CONECT   12   14
+CONECT   15   16
+CONECT   16   17
+CONECT   16   18
+CONECT   19   20
+CONECT   20   21
+CONECT   20   22
+CONECT   23   24
+CONECT   24   25
+CONECT   24   26
+CONECT   27   28
+CONECT   28   29
+CONECT   28   30
+END

@@ -14,7 +14,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "outputs" / "figure5"
+OUTPUT = ROOT / "outputs" / "bbc_structure"
 
 INK = "#17252d"
 NAVY = "#173f5f"
@@ -202,7 +202,7 @@ def save_figure(figure: plt.Figure) -> dict[str, str]:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     paths: dict[str, str] = {}
     for suffix in ("png", "pdf", "svg"):
-        path = OUTPUT / f"figure5.{suffix}"
+        path = OUTPUT / f"bbc_structure.{suffix}"
         kwargs = {"dpi": 600} if suffix == "png" else {}
         figure.savefig(path, bbox_inches="tight", facecolor="white", **kwargs)
         paths[suffix] = str(path.relative_to(ROOT))
@@ -258,14 +258,14 @@ def main() -> None:
         },
         "scope": (
             "The Debye comparison supports the layered structural assignment but is not a "
-            "full crystallographic refinement. The unresolved 7.1-A HRTEM inset is excluded."
+            "full crystallographic refinement."
         ),
         "paths": paths,
     }
-    (OUTPUT / "figure5_report.json").write_text(
+    (OUTPUT / "bbc_structure_report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
     )
-    print(paths["png"])
+    print(Path(paths["png"]).as_posix())
 
 
 if __name__ == "__main__":

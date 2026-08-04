@@ -19,9 +19,15 @@ FRACTION_COLUMNS = [
 
 def load_formulations(system: str) -> pd.DataFrame:
     key = system.strip().lower()
-    if key not in {"ntb", "btb", "bbc"}:
+    if key not in {"btc", "ntb", "btb", "bbc"}:
         raise ValueError(f"Unknown system: {system}")
     return pd.read_csv(PROCESSED_DATA / f"{key}_formulations.csv")
+
+
+def boolean_values(values: pd.Series) -> np.ndarray:
+    if values.dtype == bool:
+        return values.to_numpy(bool)
+    return values.astype(str).str.lower().isin({"true", "1", "yes"}).to_numpy()
 
 
 def validate_fraction_closure(frame: pd.DataFrame, tolerance: float = 2e-8) -> None:
@@ -39,22 +45,29 @@ def validate_fraction_closure(frame: pd.DataFrame, tolerance: float = 2e-8) -> N
 
 
 def validate_publication_data() -> dict[str, object]:
+    btc = load_formulations("btc")
     ntb = load_formulations("ntb")
     btb = load_formulations("btb")
     bbc = load_formulations("bbc")
-    nmr = pd.read_csv(PROCESSED_DATA / "linker_exchange_nmr.csv")
+    nmr = pd.read_csv(PROCESSED_DATA / "linker_exchange_site_equivalent.csv")
     optimized = pd.read_csv(PROCESSED_DATA / "bbc_optimized_recipe.csv")
     structural_pxrd = pd.read_csv(PROCESSED_DATA / "hf_bbc_pxrd_comparison.csv")
     reflections = pd.read_csv(PROCESSED_DATA / "hf_bbc_reflections.csv")
+    target_energies = pd.read_csv(
+        PROCESSED_DATA / "aimnet2_target_angle_energies.csv"
+    )
 
     for frame in (ntb, btb, bbc):
         validate_fraction_closure(frame)
 
-    if len(ntb) != 148 or len(btb) != 148 or len(bbc) != 134:
+    if len(btc) != 201 or len(ntb) != 148 or len(btb) != 148 or len(bbc) != 134:
         raise ValueError("Unexpected publication dataset row count")
 
-    ntb_positive = int(ntb["pxrd_outcome"].eq("product_diffraction_detected").sum())
-    btb_positive = int(btb["pxrd_outcome"].eq("product_diffraction_detected").sum())
+    if boolean_values(btc["analysis_positive"]).any():
+        raise ValueError("A target Hf-BTC MOL was unexpectedly assigned")
+
+    ntb_positive = int(boolean_values(ntb["analysis_positive"]).sum())
+    btb_positive = int(boolean_values(btb["analysis_positive"]).sum())
     if (ntb_positive, btb_positive) != (117, 71):
         raise ValueError("Unexpected NTB/BTB outcome counts")
 
@@ -67,7 +80,7 @@ def validate_publication_data() -> dict[str, object]:
     }
     if bbc_counts != expected_bbc:
         raise ValueError(f"Unexpected BBC class counts: {bbc_counts}")
-    if int(bbc["target_lattice_present"].sum()) != 27:
+    if int(boolean_values(bbc["analysis_positive"]).sum()) != 27:
         raise ValueError("Unexpected BBC target-lattice count")
 
     if nmr.groupby("linker").size().to_dict() != {"BTB": 5, "NTB": 5}:
@@ -94,8 +107,20 @@ def validate_publication_data() -> dict[str, object]:
         raise ValueError("Unexpected Hf-BBC PXRD comparison range")
     if len(reflections) != 13:
         raise ValueError("Unexpected Hf-BBC reflection table")
+    if set(target_energies["system"]) != {"BTC", "NTB", "BTB", "BBC"}:
+        raise ValueError("Incomplete AIMNet2 target-angle summary")
+    bbc_target = float(
+        target_energies.loc[
+            target_energies["system"].eq("BBC"),
+            "minimum_target_energy_kcal_mol",
+        ].iloc[0]
+    )
+    if not np.isclose(bbc_target, 1.7063464731836933, atol=1e-12):
+        raise ValueError("Unexpected AIMNet2 BBC target-angle penalty")
 
     return {
+        "btc_rows": len(btc),
+        "btc_target_assigned": 0,
         "ntb_rows": len(ntb),
         "ntb_positive": ntb_positive,
         "ntb_formulation_groups": int(ntb["formulation_group_id"].nunique()),
@@ -108,4 +133,6 @@ def validate_publication_data() -> dict[str, object]:
         "nmr_rows": len(nmr),
         "structural_pxrd_rows": len(structural_pxrd),
         "reflection_rows": len(reflections),
+        "aimnet2_target_systems": len(target_energies),
+        "bbc_target_angle_penalty_kcal_mol": bbc_target,
     }

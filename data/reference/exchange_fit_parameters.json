@@ -1,0 +1,24 @@
+{
+  "x_definition": "x=3*C_linker/C_HCOOH",
+  "R_definition": "R=I_linker/(2*I_HCOO)",
+  "fit_equation": "R=f*K*x/[1+(1-f)*K*x]",
+  "K_convention": "single benzoate/formate site; no division by three",
+  "BTB": {
+    "f": 0.48423862206788776,
+    "f_standard_error": 0.004277065788237988,
+    "K": 11.642870463193981,
+    "K_standard_error": 1.5454675844489316,
+    "residual_sum_squares": 0.0009883385774274206,
+    "R_squared": 0.9589560391433796,
+    "root_mean_square_error": 0.014059435105489983
+  },
+  "NTB": {
+    "f": 0.46349790678176467,
+    "f_standard_error": 0.006928127387544009,
+    "K": 7.159215674712173,
+    "K_standard_error": 1.1169378279458249,
+    "residual_sum_squares": 0.0018980593394859902,
+    "R_squared": 0.9507892315404203,
+    "root_mean_square_error": 0.0194836307678317
+  }
+}

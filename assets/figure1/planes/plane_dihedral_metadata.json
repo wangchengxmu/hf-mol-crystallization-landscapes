@@ -1,0 +1,116 @@
+[
+  {
+    "system": "BTC",
+    "angle_deg": 0.002795597553968798,
+    "angle_definition": "acute angle between the fitted central scaffold plane and one neutral carboxylic-acid O-C-O plane",
+    "central_to_oco_angle_deg": 0.002795597553968798,
+    "terminal_aryl_to_oco_angle_deg": 0.0,
+    "central_atom_indices_zero_based": [
+      3,
+      14,
+      10,
+      9,
+      5,
+      4
+    ],
+    "terminal_ring_indices_zero_based": [
+      1,
+      0,
+      2
+    ],
+    "terminal_oco_indices_zero_based": [
+      1,
+      0,
+      2
+    ],
+    "source": "Zenodo:aimnet2_calculation_sources.zip#stage_1_single_torsion_profiles (BTC lowest-energy conformer reconstructed from the deposited multistart scan)",
+    "interpretation": "Lowest neutral gas-phase conformer found by the documented finite multistart four-member AIMNet2 ensemble search; not a solution conformer population or a measure of flexibility."
+  },
+  {
+    "system": "NTB",
+    "angle_deg": 40.53196079359875,
+    "angle_definition": "acute angle between the fitted central scaffold plane and one terminal aryl-ring plane",
+    "central_to_oco_angle_deg": 40.39878082059694,
+    "terminal_aryl_to_oco_angle_deg": 0.13964377258651836,
+    "central_atom_indices_zero_based": [
+      1,
+      10,
+      19
+    ],
+    "terminal_ring_indices_zero_based": [
+      20,
+      21,
+      22,
+      26,
+      27,
+      19
+    ],
+    "terminal_oco_indices_zero_based": [
+      23,
+      24,
+      25
+    ],
+    "source": "Zenodo:aimnet2_calculation_sources.zip#stage_1_single_torsion_profiles (NTB lowest-energy conformer reconstructed from the deposited multistart scan)",
+    "interpretation": "Lowest neutral gas-phase conformer found by the documented finite multistart four-member AIMNet2 ensemble search; not a solution conformer population or a measure of flexibility."
+  },
+  {
+    "system": "BTB",
+    "angle_deg": 43.60731440446904,
+    "angle_definition": "acute angle between the fitted central scaffold plane and one terminal aryl-ring plane",
+    "central_to_oco_angle_deg": 44.05342023785303,
+    "terminal_aryl_to_oco_angle_deg": 0.7506976657039244,
+    "central_atom_indices_zero_based": [
+      10,
+      11,
+      21,
+      22,
+      32,
+      0
+    ],
+    "terminal_ring_indices_zero_based": [
+      13,
+      14,
+      15,
+      19,
+      20,
+      12
+    ],
+    "terminal_oco_indices_zero_based": [
+      16,
+      17,
+      18
+    ],
+    "source": "Zenodo:aimnet2_calculation_sources.zip#stage_1_single_torsion_profiles (BTB lowest-energy conformer reconstructed from the deposited multistart scan)",
+    "interpretation": "Lowest neutral gas-phase conformer found by the documented finite multistart four-member AIMNet2 ensemble search; not a solution conformer population or a measure of flexibility."
+  },
+  {
+    "system": "BBC",
+    "angle_deg": 87.69020715900963,
+    "angle_definition": "acute angle between the fitted central scaffold plane and one terminal aryl-ring plane",
+    "central_to_oco_angle_deg": 89.85660167907604,
+    "terminal_aryl_to_oco_angle_deg": 2.4906697403818923,
+    "central_atom_indices_zero_based": [
+      16,
+      17,
+      33,
+      34,
+      50,
+      0
+    ],
+    "terminal_ring_indices_zero_based": [
+      6,
+      7,
+      8,
+      12,
+      13,
+      5
+    ],
+    "terminal_oco_indices_zero_based": [
+      9,
+      10,
+      11
+    ],
+    "source": "Zenodo:aimnet2_calculation_sources.zip#stage_2_bbc_coupled_surface/outputs/target_refinement_ensemble4/candidates/ensemble_global_06.npz",
+    "interpretation": "Lowest neutral gas-phase conformer found by the documented finite multistart four-member AIMNet2 ensemble search; not a solution conformer population or a measure of flexibility."
+  }
+]

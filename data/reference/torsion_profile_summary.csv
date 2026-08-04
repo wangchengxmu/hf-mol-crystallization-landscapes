@@ -1,0 +1,9 @@
+system,torsion_class,profile_points,energy_span_kcal_mol,measure_within_0p5_kcal_mol_deg,measure_within_1p0_kcal_mol_deg,minimum_angle_deg,best_reproduced_fraction_within_0p10,source
+NTB,N-aryl,44,2.940825628862987,85.0,115.0,140.0,1.0,data/processed/aimnet2_profiles/ntb__n_aryl__multistart_profile.csv
+BTB,central-aryl,37,3.009142881906952,50.0,90.0,135.0,1.0,data/processed/aimnet2_profiles/btb__central_aryl__multistart_profile.csv
+BBC,central-inner aryl,37,2.91209557507594,45.0,80.0,140.0,1.0,data/processed/aimnet2_profiles/bbc__central_inner_aryl__multistart_profile.csv
+BBC,inner-terminal aryl,37,2.744838286526921,50.0,80.0,135.0,1.0,data/processed/aimnet2_profiles/bbc__inner_terminal_aryl__multistart_profile.csv
+BTC,aryl-carboxyl,72,6.603889787472083,75.0,105.0,0.0,1.0,data/processed/aimnet2_profiles/btc__aryl_carboxyl__multistart_profile.csv
+NTB,aryl-carboxyl,72,6.704422209134932,65.0,105.0,0.0,1.0,data/processed/aimnet2_profiles/ntb__aryl_carboxyl__multistart_profile.csv
+BTB,aryl-carboxyl,72,6.279277917988565,75.0,105.0,180.0,1.0,data/processed/aimnet2_profiles/btb__aryl_carboxyl__multistart_profile.csv
+BBC,aryl-carboxyl,72,6.517353891184831,65.0,105.0,0.0,1.0,data/processed/aimnet2_profiles/bbc__aryl_carboxyl__multistart_profile.csv

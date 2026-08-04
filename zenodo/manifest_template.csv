@@ -1,5 +1,0 @@
-record_id,archive_name,description,sha256,size_bytes,zenodo_path,status
-PXRD,pxrd_raw.zip,Raw PXRD and sample crosswalk,,,,"pending"
-NMR,linker_exchange_nmr_raw.zip,Raw linker-exchange NMR and acquisition metadata,,,,"pending"
-MICROSCOPY,hf_bbc_microscopy_raw.zip,Raw Figure 5 TEM and DF-STEM source files,,,,"pending"
-AUTOMATION,automation_platform_source.zip,Sanitized controller and platform source assets,,,,"pending"

@@ -1,0 +1,151 @@
+[
+  {
+    "system": "BTC",
+    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\btc_2d.png",
+    "image_size_px": [
+      980,
+      1056
+    ],
+    "backbone_rotor_bonds_zero_based": [],
+    "backbone_rotor_centers_px": [],
+    "backbone_rotor_centers_fraction": [],
+    "aryl_carboxyl_rotor_bond_zero_based": [
+      3,
+      1
+    ],
+    "aryl_carboxyl_rotor_center_px": [
+      725.4000603965408,
+      527.5635
+    ],
+    "aryl_carboxyl_rotor_center_fraction": [
+      0.7402041432617763,
+      0.4995866477272727
+    ]
+  },
+  {
+    "system": "NTB",
+    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\ntb_2d.png",
+    "image_size_px": [
+      998,
+      1077
+    ],
+    "backbone_rotor_bonds_zero_based": [
+      [
+        0,
+        19
+      ]
+    ],
+    "backbone_rotor_centers_px": [
+      [
+        470.98493822333,
+        538.5635000000002
+      ]
+    ],
+    "backbone_rotor_centers_fraction": [
+      [
+        0.47192879581495994,
+        0.5000589600742806
+      ]
+    ],
+    "aryl_carboxyl_rotor_bond_zero_based": [
+      22,
+      23
+    ],
+    "aryl_carboxyl_rotor_center_px": [
+      816.1956795433703,
+      538.5635000000004
+    ],
+    "aryl_carboxyl_rotor_center_fraction": [
+      0.8178313422278259,
+      0.5000589600742809
+    ]
+  },
+  {
+    "system": "BTB",
+    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\btb_2d.png",
+    "image_size_px": [
+      1004,
+      1082
+    ],
+    "backbone_rotor_bonds_zero_based": [
+      [
+        22,
+        23
+      ]
+    ],
+    "backbone_rotor_centers_px": [
+      [
+        550.9594646288151,
+        540.5635060953143
+      ]
+    ],
+    "backbone_rotor_centers_fraction": [
+      [
+        0.5487644070008119,
+        0.4995965860400317
+      ]
+    ],
+    "aryl_carboxyl_rotor_bond_zero_based": [
+      26,
+      27
+    ],
+    "aryl_carboxyl_rotor_center_px": [
+      840.2012207295231,
+      540.5635121906287
+    ],
+    "aryl_carboxyl_rotor_center_fraction": [
+      0.8368538055074931,
+      0.49959659167340914
+    ]
+  },
+  {
+    "system": "BBC",
+    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\bbc_2d.png",
+    "image_size_px": [
+      1012,
+      1091
+    ],
+    "backbone_rotor_bonds_zero_based": [
+      [
+        34,
+        35
+      ],
+      [
+        38,
+        39
+      ]
+    ],
+    "backbone_rotor_centers_px": [
+      [
+        490.5363815810367,
+        545.563505125939
+      ],
+      [
+        685.1298665329773,
+        545.56350922669
+      ]
+    ],
+    "backbone_rotor_centers_fraction": [
+      [
+        0.4847197446452932,
+        0.5000582081814289
+      ],
+      [
+        0.6770057969693452,
+        0.5000582119401376
+      ]
+    ],
+    "aryl_carboxyl_rotor_bond_zero_based": [
+      42,
+      43
+    ],
+    "aryl_carboxyl_rotor_center_px": [
+      879.7233514849177,
+      545.5635133274409
+    ],
+    "aryl_carboxyl_rotor_center_fraction": [
+      0.8692918492933969,
+      0.5000582156988459
+    ]
+  }
+]

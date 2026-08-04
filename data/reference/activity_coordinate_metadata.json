@@ -1,0 +1,64 @@
+{
+  "reference_pKa": {
+    "formic_acid": 3.75,
+    "linker_site": 4.2,
+    "triethylammonium": 10.75
+  },
+  "scenarios": [
+    {
+      "name": "no_sbu_sink",
+      "sbu_fraction": 0.0,
+      "dmf_formate_M": 0.0
+    },
+    {
+      "name": "half_sbu_sink",
+      "sbu_fraction": 0.5,
+      "dmf_formate_M": 0.0
+    },
+    {
+      "name": "full_sbu_sink",
+      "sbu_fraction": 1.0,
+      "dmf_formate_M": 0.0
+    },
+    {
+      "name": "full_sbu_plus_5mM_DMF",
+      "sbu_fraction": 1.0,
+      "dmf_formate_M": 0.005
+    },
+    {
+      "name": "full_sbu_plus_10mM_DMF",
+      "sbu_fraction": 1.0,
+      "dmf_formate_M": 0.01
+    },
+    {
+      "name": "full_sbu_plus_25mM_DMF",
+      "sbu_fraction": 1.0,
+      "dmf_formate_M": 0.025
+    }
+  ],
+  "activity_standard_state": "c / 1 M; ideal-solution concentration proxy",
+  "formate_sink": "12 formates per Hf6 SBU, equivalent to two formates per total Hf",
+  "exchange_constants": {
+    "NTB": {
+      "site_Kex": 7.159215674712173,
+      "status": "measured"
+    },
+    "BTB": {
+      "site_Kex": 11.642870390584372,
+      "status": "measured"
+    },
+    "BBC": {
+      "site_Kex": 11.642870390584372,
+      "status": "BTB proxy; no independent BBC measurement"
+    }
+  },
+  "coordinate_sign": "chi = log10(Q) - log10(Kex) for the forward displacement Hf6-F + LCOOH <=> Hf6-L + HCOOH; larger chi means weaker forward linkage driving force and greater exchange reversibility",
+  "limitations": [
+    "Actual Hf6 conversion and free intact-cluster activity are unmeasured.",
+    "DMF-derived formate is unknown and dominates the uncertainty at the ultra-low-acid NTB point.",
+    "Aqueous 25 C pKa values do not describe the 105 C mixed-solvent activities quantitatively.",
+    "Hf hydrolysis, chloride, ion pairing, sequential linker pKa values, and activity coefficients are omitted.",
+    "The coordinates omit condensed- or tethered-state activity ratios and are therefore concentration-based solution coordinates rather than complete reaction free energies.",
+    "BBC uses the BTB site exchange constant as a provisional proxy because no independent BBC value is available."
+  ]
+}

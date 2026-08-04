@@ -1,0 +1,757 @@
+{
+  "purpose": "Auditable idealized Figure 1 layer models with fixed 51.4-degree terminal benzoates and alternating chirality.",
+  "limitations": [
+    "The coordinates are not refined experimental structures.",
+    "The Hf6 core is a Zr6-BTB crystallographic proxy relabeled Hf.",
+    "Local carboxylate oxygen positions are constrained for clean coordination geometry and have not been energy minimized."
+  ],
+  "systems": [
+    {
+      "system": "NTB",
+      "pdb": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\ntb_hf6_mol_c3_patch.pdb",
+      "cif": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\ntb_hf6_mol_c3_patch.cif",
+      "source_sbu": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\reference_sbu_six_sites\\hf6_six_site_metadata.json",
+      "source_linker_conformer": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\torsional_flexibility\\ntb_ani2dr_minimum.sdf",
+      "model_status": "finite idealized visualization model, not a crystallographic refinement or energy-minimized periodic structure",
+      "target_terminal_benzoate_angle_deg": 51.4,
+      "measured_angle_range_deg": [
+        51.38521535003243,
+        51.38895605572618
+      ],
+      "O_Hf_distance_range_A": [
+        2.181988658073504,
+        2.220141765149893
+      ],
+      "linker_chirality_sequence": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "faces": [
+        {
+          "face": 1,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.015336420370007856,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.38895605572618,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911342,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.2023029648546935
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 1,
+              "benzoate_vs_mol_plane_deg": 51.387377888263224,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687964,
+              "O_Hf_distances_A": [
+                2.2201417651498896,
+                2.181988658073506
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 2,
+              "benzoate_vs_mol_plane_deg": 51.38523946014508,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.2201417651498927,
+                2.1819886580735113
+              ]
+            }
+          ]
+        },
+        {
+          "face": 2,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.015310301581914494,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 3,
+              "benzoate_vs_mol_plane_deg": 51.388925691641795,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687957,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.2201417651498927
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.38741102923359,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687969,
+              "O_Hf_distances_A": [
+                2.1819886580735055,
+                2.220141765149891
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 2,
+              "benzoate_vs_mol_plane_deg": 51.38521535003246,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.400724109113355,
+              "O_Hf_distances_A": [
+                2.2023029648546917,
+                2.2023029648546935
+              ]
+            }
+          ]
+        },
+        {
+          "face": 3,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.015336420370008137,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 4,
+              "benzoate_vs_mol_plane_deg": 51.388956055726176,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911341,
+              "O_Hf_distances_A": [
+                2.202302964854692,
+                2.2023029648546943
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.38737788826321,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.2201417651498896,
+                2.1819886580735073
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 3,
+              "benzoate_vs_mol_plane_deg": 51.38523946014509,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735095
+              ]
+            }
+          ]
+        },
+        {
+          "face": 4,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.015310301581915183,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 4,
+              "benzoate_vs_mol_plane_deg": 51.38892569164178,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687958,
+              "O_Hf_distances_A": [
+                2.181988658073507,
+                2.220141765149893
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 5,
+              "benzoate_vs_mol_plane_deg": 51.38741102923358,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.405704156879686,
+              "O_Hf_distances_A": [
+                2.181988658073506,
+                2.2201417651498914
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.38521535003243,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911339,
+              "O_Hf_distances_A": [
+                2.2023029648546912,
+                2.202302964854693
+              ]
+            }
+          ]
+        },
+        {
+          "face": 5,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.015336420370007684,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 5,
+              "benzoate_vs_mol_plane_deg": 51.388956055726176,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911342,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.2023029648546952
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 6,
+              "benzoate_vs_mol_plane_deg": 51.38737788826321,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.2201417651498896,
+                2.1819886580735073
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.38523946014508,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735104
+              ]
+            }
+          ]
+        },
+        {
+          "face": 6,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.015310301581914418,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.388925691641774,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687958,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.2201417651498927
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 6,
+              "benzoate_vs_mol_plane_deg": 51.38741102923358,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687969,
+              "O_Hf_distances_A": [
+                2.181988658073504,
+                2.2201417651498914
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 1,
+              "benzoate_vs_mol_plane_deg": 51.385215350032446,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.400724109113376,
+              "O_Hf_distances_A": [
+                2.202302964854691,
+                2.2023029648546912
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "BTB",
+      "pdb": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\btb_hf6_mol_c3_patch.pdb",
+      "cif": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\btb_hf6_mol_c3_patch.cif",
+      "source_sbu": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\reference_sbu_six_sites\\hf6_six_site_metadata.json",
+      "source_linker_conformer": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\torsional_flexibility\\btb_ani2dr_minimum.sdf",
+      "model_status": "finite idealized visualization model, not a crystallographic refinement or energy-minimized periodic structure",
+      "target_terminal_benzoate_angle_deg": 51.4,
+      "measured_angle_range_deg": [
+        51.390866417851555,
+        51.39929132284777
+      ],
+      "O_Hf_distance_range_A": [
+        2.1819886580735055,
+        2.2201417651498936
+      ],
+      "linker_chirality_sequence": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "faces": [
+        {
+          "face": 1,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.026968742756342787,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 2,
+              "benzoate_vs_mol_plane_deg": 51.399289290158976,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735095
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.390866417851555,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911342,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.2023029648546935
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 1,
+              "benzoate_vs_mol_plane_deg": 51.39192640237504,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.220141765149888,
+                2.181988658073506
+              ]
+            }
+          ]
+        },
+        {
+          "face": 2,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.027283203565555005,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.39929132284777,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687969,
+              "O_Hf_distances_A": [
+                2.1819886580735055,
+                2.220141765149891
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 2,
+              "benzoate_vs_mol_plane_deg": 51.39088056058269,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911339,
+              "O_Hf_distances_A": [
+                2.2023029648546912,
+                2.2023029648546935
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 3,
+              "benzoate_vs_mol_plane_deg": 51.39193832398619,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687957,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.2201417651498936
+              ]
+            }
+          ]
+        },
+        {
+          "face": 3,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.026968742756342385,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 3,
+              "benzoate_vs_mol_plane_deg": 51.399289290159004,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735095
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 4,
+              "benzoate_vs_mol_plane_deg": 51.39086641785156,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911343,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.2023029648546917
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.39192640237507,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.2201417651498896,
+                2.1819886580735073
+              ]
+            }
+          ]
+        },
+        {
+          "face": 4,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.02728320356555746,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 5,
+              "benzoate_vs_mol_plane_deg": 51.39929132284775,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.405704156879686,
+              "O_Hf_distances_A": [
+                2.181988658073506,
+                2.2201417651498914
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.39088056058271,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911339,
+              "O_Hf_distances_A": [
+                2.2023029648546912,
+                2.202302964854693
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 4,
+              "benzoate_vs_mol_plane_deg": 51.39193832398619,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687955,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.220141765149893
+              ]
+            }
+          ]
+        },
+        {
+          "face": 5,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.02696874275634459,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.39928929015903,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735104
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 5,
+              "benzoate_vs_mol_plane_deg": 51.390866417851576,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911338,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.202302964854693
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 6,
+              "benzoate_vs_mol_plane_deg": 51.39192640237505,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.2201417651498914,
+                2.1819886580735073
+              ]
+            }
+          ]
+        },
+        {
+          "face": 6,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.027283203565555674,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 6,
+              "benzoate_vs_mol_plane_deg": 51.399291322847766,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.405704156879686,
+              "O_Hf_distances_A": [
+                2.181988658073506,
+                2.2201417651498914
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 1,
+              "benzoate_vs_mol_plane_deg": 51.39088056058269,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.400724109113376,
+              "O_Hf_distances_A": [
+                2.202302964854691,
+                2.2023029648546912
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.39193832398619,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687958,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.2201417651498927
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": "BBC",
+      "pdb": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\bbc_hf6_mol_c3_patch.pdb",
+      "cif": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\correct_mol_visual_models_v3\\bbc_hf6_mol_c3_patch.cif",
+      "source_sbu": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\reference_sbu_six_sites\\hf6_six_site_metadata.json",
+      "source_linker_conformer": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\torsional_flexibility\\bbc_ani2dr_minimum.sdf",
+      "model_status": "finite idealized visualization model, not a crystallographic refinement or energy-minimized periodic structure",
+      "target_terminal_benzoate_angle_deg": 51.4,
+      "measured_angle_range_deg": [
+        51.37530355961502,
+        51.392083799320304
+      ],
+      "O_Hf_distance_range_A": [
+        2.1819886580735055,
+        2.2201417651498936
+      ],
+      "linker_chirality_sequence": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "faces": [
+        {
+          "face": 1,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.027694188728020274,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 1,
+              "benzoate_vs_mol_plane_deg": 51.38464639802416,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.220141765149888,
+                2.181988658073506
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 2,
+              "benzoate_vs_mol_plane_deg": 51.37530355961503,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735113
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.39205265372723,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911342,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.2023029648546935
+              ]
+            }
+          ]
+        },
+        {
+          "face": 2,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.026508305225349048,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 3,
+              "benzoate_vs_mol_plane_deg": 51.38461057749858,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687955,
+              "O_Hf_distances_A": [
+                2.1819886580735095,
+                2.2201417651498936
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.375333923491944,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687969,
+              "O_Hf_distances_A": [
+                2.1819886580735055,
+                2.220141765149891
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 2,
+              "benzoate_vs_mol_plane_deg": 51.3920837993203,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.400724109113376,
+              "O_Hf_distances_A": [
+                2.20230296485469,
+                2.202302964854693
+              ]
+            }
+          ]
+        },
+        {
+          "face": 3,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.027694188728019688,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.38464639802416,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.2201417651498896,
+                2.1819886580735073
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 3,
+              "benzoate_vs_mol_plane_deg": 51.37530355961502,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735113
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 4,
+              "benzoate_vs_mol_plane_deg": 51.39205265372724,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911343,
+              "O_Hf_distances_A": [
+                2.202302964854694,
+                2.2023029648546917
+              ]
+            }
+          ]
+        },
+        {
+          "face": 4,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.0265083052253491,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 4,
+              "benzoate_vs_mol_plane_deg": 51.3846105774986,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687955,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.220141765149893
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 5,
+              "benzoate_vs_mol_plane_deg": 51.37533392349194,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687971,
+              "O_Hf_distances_A": [
+                2.181988658073506,
+                2.2201417651498914
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.392083799320304,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911339,
+              "O_Hf_distances_A": [
+                2.2023029648546912,
+                2.202302964854693
+              ]
+            }
+          ]
+        },
+        {
+          "face": 5,
+          "chirality": 1,
+          "alignment_rmsd_A": 0.02769418872802215,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 6,
+              "benzoate_vs_mol_plane_deg": 51.38464639802418,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687966,
+              "O_Hf_distances_A": [
+                2.22014176514989,
+                2.1819886580735073
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.37530355961504,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687962,
+              "O_Hf_distances_A": [
+                2.220141765149891,
+                2.1819886580735104
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 5,
+              "benzoate_vs_mol_plane_deg": 51.39205265372723,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40072410911342,
+              "O_Hf_distances_A": [
+                2.2023029648546935,
+                2.202302964854693
+              ]
+            }
+          ]
+        },
+        {
+          "face": 6,
+          "chirality": -1,
+          "alignment_rmsd_A": 0.02650830522534652,
+          "arms": [
+            {
+              "arm": 1,
+              "assigned_cluster": 0,
+              "benzoate_vs_mol_plane_deg": 51.3846105774986,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687958,
+              "O_Hf_distances_A": [
+                2.181988658073508,
+                2.2201417651498927
+              ]
+            },
+            {
+              "arm": 2,
+              "assigned_cluster": 6,
+              "benzoate_vs_mol_plane_deg": 51.375333923491944,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.40570415687969,
+              "O_Hf_distances_A": [
+                2.181988658073506,
+                2.2201417651498914
+              ]
+            },
+            {
+              "arm": 3,
+              "assigned_cluster": 1,
+              "benzoate_vs_mol_plane_deg": 51.392083799320304,
+              "carboxylate_OCO_vs_mol_plane_deg": 51.400724109113376,
+              "O_Hf_distances_A": [
+                2.202302964854691,
+                2.2023029648546912
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

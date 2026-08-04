@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKSUM_FILE = ROOT / "CHECKSUMS.sha256"
-INPUT_DIRS = ("data/processed", "data/structures", "assets")
+INPUT_DIRS = ("data/processed", "data/reference", "data/structures", "assets")
 
 
 def publication_inputs() -> list[Path]:
@@ -33,7 +33,11 @@ def expected_lines() -> list[str]:
 
 
 def write_checksums() -> None:
-    CHECKSUM_FILE.write_text("\n".join(expected_lines()) + "\n", encoding="ascii")
+    CHECKSUM_FILE.write_text(
+        "\n".join(expected_lines()) + "\n",
+        encoding="ascii",
+        newline="\n",
+    )
     print(CHECKSUM_FILE.relative_to(ROOT))
 
 

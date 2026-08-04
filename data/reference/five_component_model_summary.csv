@@ -1,0 +1,4 @@
+system,rows,formulation_groups,positive_rows,mean_oof_weighted_roc_auc,mean_oof_weighted_brier,mean_oof_selected_threshold,mean_oof_balanced_accuracy,support_distance_95pct,interpretation_limit
+NTB,148,142,117,0.7232595750937293,0.1512752888614714,0.7867453744755182,0.7215687715945012,1.3902039661934849,Nested formulation-grouped validation; campaign-specific labels and experimental support differ across linkers.
+BTB,148,120,71,0.8635634028892456,0.1524495357494285,0.4111376918797377,0.7920730954438819,1.0959476655602047,Nested formulation-grouped validation; campaign-specific labels and experimental support differ across linkers.
+BBC,134,109,27,0.9668518294891921,0.053529836938133867,0.32456518383695143,0.9674556213017751,1.4565322396716556,Nested formulation-grouped validation; campaign-specific labels and experimental support differ across linkers.

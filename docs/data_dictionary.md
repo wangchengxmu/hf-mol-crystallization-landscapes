@@ -1,9 +1,9 @@
 # Data dictionary
 
-## Formulation convention
+## Formulation tables
 
-Each screening formulation is represented by five non-negative stock-volume
-fractions that sum to one:
+For NTB, BTB, and BBC, each recipe is represented by five non-negative
+stock-volume fractions that sum to one:
 
 - `water_fraction`
 - `hf_fraction`
@@ -11,66 +11,96 @@ fractions that sum to one:
 - `formic_acid_fraction`
 - `tea_fraction`
 
-The fixed recipe unit is 1.00 mL. Three identical recipe units were loaded to
-form one 3.00 mL reaction plug. Nominal added concentrations are calculated
-from the corresponding stock concentration and stock-volume fraction.
+`water_mM`, `hf_mM`, `linker_mM`, `formic_acid_M`, and `tea_mM` are nominal
+added concentrations calculated from the corresponding stock concentration and
+stock-volume fraction. They are not measured free-solution activities.
 
-## NTB and BTB outcomes
+`formulation_group_id` identifies duplicate or near-duplicate recipes kept in
+the same cross-validation fold. `acquisition_order` gives chronological order,
+and `acquisition_block` gives the publication-facing experimental block.
 
-`pxrd_outcome` is the audited binary outcome used in the manuscript:
+The BTC campaign contains additional programmed fractions for CTAB-containing
+water, BDC, and ethanol. These are retained in `btc_formulations.csv`; the five
+primary fractions therefore need not close to one for BTC.
 
-- `product_diffraction_detected`
-- `product_diffraction_not_detected`
+## Analysis endpoints
 
-It refers to diffraction assigned to the intended product family, not generic
-crystallinity or phase purity.
+Every formulation table includes `analysis_endpoint`, `analysis_positive`, and
+`analysis_note` so that the modeled label is explicit.
 
-`formulation_group_id` identifies repeated recipes with the same five
-composition fractions. It is used to keep matched formulations together during
-cross-validation.
+### NTB and BTB
 
-## BBC outcomes
+`analysis_endpoint = mol_product_detected_by_pxrd` is the modeled endpoint. An
+Anderson-Darling Index greater than 1 was the historical operational screening
+criterion, and the positive records correspond to MOL products. The legacy
+`pxrd_outcome` strings are retained for traceability. This binary endpoint
+supports MOL crystallization landscapes but is not a phase-purity assignment.
 
-`pxrd_class` uses one publication-wide four-category definition:
+### BBC
+
+`pxrd_class` uses four categories:
 
 - `no_target_signature`
 - `mixed_phase`
 - `other_crystalline`
 - `target_phase`
 
-`target_lattice_present` combines `mixed_phase` and `target_phase` and is the
-endpoint modelled in the retrospective BBC occurrence field.
+`target_lattice_present` and `analysis_positive` combine `mixed_phase` and
+`target_phase`. The curated counts are 99 no-target, 18 mixed, 8 other
+crystalline, and 9 target-phase reactions.
 
-`acquisition_block` is a chronological publication label (`initial`,
-`block_1`, ..., `block_4`). It does not expose historical folder numbering.
+### BTC
 
-## Concentration columns
+`analysis_endpoint = target_hf_btc_mol_assigned`. All 201 recorded formulations
+have `analysis_positive = false`. Historical classes are retained in
+`original_class` but are not treated as target-Hf-BTC assignments.
 
-- `water_mM`: nominal water concentration from the dispensed water fraction.
-- `hf_mM`: nominal Hf precursor concentration.
-- `linker_mM`: nominal linker concentration.
-- `formic_acid_M`: nominal total added formic-acid concentration.
-- `tea_mM`: nominal triethylamine concentration.
+## Linker-exchange table
 
-These are added concentrations, not independently measured free-solution
-activities.
+`linker_exchange_site_equivalent.csv` contains five NTB and five BTB uptake
+measurements. The fitted Dai response uses
 
-## Representative BBC PXRD
+```text
+x = 3 C_linker / C_HCOOH
+R = I_linker / (2 I_HCOO)
+R = f K x / [1 + (1 - f) K x]
+```
 
-`bbc_representative_pxrd.csv` contains the four traces displayed in Figure 4.
-All traces use the same minimum-filter baseline correction, Gaussian smoothing
-and unit-maximum normalization. The complete, unprocessed PXRD archive will be
-released on Zenodo under the corresponding `raw_pxrd_record_id` values.
+The factors of three and two put the axes on benzoate/formate site equivalents.
+The fitted site coefficients are used directly: `K = 7.1592` for NTB and
+`K = 11.6429` for BTB. No additional division by three is applied.
 
-## Hf-BBC structural comparison
+## AIMNet2 tables
 
-`hf_bbc_pxrd_comparison.csv` contains the processed 3–20 degree experimental
-PXRD profile and the finite-monolayer Debye profile used in Figure 5. No zero
-shift is fitted or applied. The two profiles are independently normalized.
+`aimnet2_profiles/` contains compact multistart torsional envelopes used to
+regenerate Figure 1. `candidate_archive_name` identifies the selected raw NPZ
+record by basename; the complete trajectory archives will be deposited on
+Zenodo.
 
-`hf_bbc_reflections.csv` contains the periodic reference positions and the
-corresponding maxima in the finite-sheet Debye profile. Reflection labels are
-used as structural guides rather than as a full crystallographic refinement.
+`aimnet2_target_angle_energies.csv` gives the minimum energy found within
+the defined target-angle tolerance. The BBC two-torsion target penalty is
+1.7063464732 kcal mol-1.
 
-`hf_bbc_structural_model.cif` is the PXRD-constrained finite-sheet model used
-for the Debye calculation and top-view structural illustration.
+## Reference tables
+
+`data/reference/` contains frozen current-manuscript regression targets. They
+are compared with regenerated outputs by `scripts/verify_results.py` and are
+not additional experimental observations.
+
+The common-domain positive fractions use a fixed score cutoff of 0.5 and a
+uniform Dirichlet reference measure restricted to the intersection of the
+observed componentwise fraction ranges.
+
+## BBC structural tables
+
+`bbc_representative_pxrd.csv` contains four processed class-representative
+traces. `hf_bbc_pxrd_comparison.csv` contains the processed 3-20 degree
+experimental profile and finite-monolayer Debye profile. No zero shift is
+fitted or applied, and the profiles are normalized independently.
+
+`hf_bbc_reflections.csv` contains periodic reference positions and nearby
+finite-sheet Debye maxima. Reflection labels guide the assignment but do not
+constitute a full crystallographic refinement.
+
+`hf_bbc_structural_model.cif` is the structural model used for the Debye
+comparison and top-view illustration.

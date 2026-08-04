@@ -1,0 +1,90 @@
+[
+  {
+    "system": "NTB",
+    "torsion_class": "N-aryl",
+    "profile_points": 44,
+    "energy_span_kcal_mol": 2.940825628862987,
+    "measure_within_0p5_kcal_mol_deg": 85.0,
+    "measure_within_1p0_kcal_mol_deg": 115.0,
+    "minimum_angle_deg": 140.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/ntb__n_aryl__multistart_profile.csv"
+  },
+  {
+    "system": "BTB",
+    "torsion_class": "central-aryl",
+    "profile_points": 37,
+    "energy_span_kcal_mol": 3.009142881906952,
+    "measure_within_0p5_kcal_mol_deg": 50.0,
+    "measure_within_1p0_kcal_mol_deg": 90.0,
+    "minimum_angle_deg": 135.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/btb__central_aryl__multistart_profile.csv"
+  },
+  {
+    "system": "BBC",
+    "torsion_class": "central-inner aryl",
+    "profile_points": 37,
+    "energy_span_kcal_mol": 2.91209557507594,
+    "measure_within_0p5_kcal_mol_deg": 45.0,
+    "measure_within_1p0_kcal_mol_deg": 80.0,
+    "minimum_angle_deg": 140.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/bbc__central_inner_aryl__multistart_profile.csv"
+  },
+  {
+    "system": "BBC",
+    "torsion_class": "inner-terminal aryl",
+    "profile_points": 37,
+    "energy_span_kcal_mol": 2.744838286526921,
+    "measure_within_0p5_kcal_mol_deg": 50.0,
+    "measure_within_1p0_kcal_mol_deg": 80.0,
+    "minimum_angle_deg": 135.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/bbc__inner_terminal_aryl__multistart_profile.csv"
+  },
+  {
+    "system": "BTC",
+    "torsion_class": "aryl-carboxyl",
+    "profile_points": 72,
+    "energy_span_kcal_mol": 6.603889787472083,
+    "measure_within_0p5_kcal_mol_deg": 75.0,
+    "measure_within_1p0_kcal_mol_deg": 105.0,
+    "minimum_angle_deg": 0.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/btc__aryl_carboxyl__multistart_profile.csv"
+  },
+  {
+    "system": "NTB",
+    "torsion_class": "aryl-carboxyl",
+    "profile_points": 72,
+    "energy_span_kcal_mol": 6.704422209134932,
+    "measure_within_0p5_kcal_mol_deg": 65.0,
+    "measure_within_1p0_kcal_mol_deg": 105.0,
+    "minimum_angle_deg": 0.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/ntb__aryl_carboxyl__multistart_profile.csv"
+  },
+  {
+    "system": "BTB",
+    "torsion_class": "aryl-carboxyl",
+    "profile_points": 72,
+    "energy_span_kcal_mol": 6.279277917988565,
+    "measure_within_0p5_kcal_mol_deg": 75.0,
+    "measure_within_1p0_kcal_mol_deg": 105.0,
+    "minimum_angle_deg": 180.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/btb__aryl_carboxyl__multistart_profile.csv"
+  },
+  {
+    "system": "BBC",
+    "torsion_class": "aryl-carboxyl",
+    "profile_points": 72,
+    "energy_span_kcal_mol": 6.517353891184831,
+    "measure_within_0p5_kcal_mol_deg": 65.0,
+    "measure_within_1p0_kcal_mol_deg": 105.0,
+    "minimum_angle_deg": 0.0,
+    "best_reproduced_fraction_within_0p10": 1.0,
+    "source": "data/processed/aimnet2_profiles/bbc__aryl_carboxyl__multistart_profile.csv"
+  }
+]

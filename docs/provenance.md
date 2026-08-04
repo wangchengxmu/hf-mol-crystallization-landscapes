@@ -1,21 +1,36 @@
-# Provenance and scope
+# Provenance and curation
 
-The processed tables in this repository are frozen publication inputs derived
-from the audited experimental archives. Immutable raw PXRD, NMR, microscopy,
-and controller source files will be deposited on Zenodo with checksums.
+The processed tables are frozen publication inputs derived from the source
+experimental and computational records. Public sample identifiers are stable
+within this release. Raw archives include a crosswalk from publication
+identifiers to the deposited source records.
 
-Public sample identifiers are stable publication identifiers. Raw files in the
-release archive will be renamed with these identifiers. Historical laboratory
-aliases and superseded file mappings remain in the internal audit record and
-are not part of the public analysis interface.
+## Curation decisions represented in this release
 
-The repository intentionally excludes superseded model searches, repeated
-notebook outputs, document revisions, and unresolved microscopy assignments.
-This keeps the public workflow aligned with the claims and definitions used in
-the manuscript.
+- NTB and BTB use MOL-product detection by PXRD as the modeled endpoint. The
+  historical Anderson-Darling Index greater than 1 remains documented as the
+  operational screening criterion; the positive records correspond to MOL
+  products but do not constitute phase-purity assignments.
+- BBC PXRD outcomes are classified by a common four-category definition, with
+  target-lattice presence used as the binary modeled endpoint.
+- The BBC acquisition sequence contains 92 initial reactions followed by
+  blocks of 12, 10, 10, and 10 reactions.
+- Linker uptake is fitted with the site-equivalent Dai equation. The fitted
+  coefficients are 7.1592 for NTB and 11.6429 for BTB and are not divided by
+  three after fitting.
+- AIMNet2 multistart torsional envelopes give a BBC target-angle penalty of
+  1.7063464732 kcal mol-1.
+- The Hf-BBC Debye comparison applies no fitted zero shift and is reported as
+  structural support rather than a unique refinement.
 
-The processed Hf-BBC PXRD comparison is frozen from the audited optimized
-product scan and the finite-monolayer Debye calculation. The microscopy assets
-include only the broad sheet-morphology TEM image and the recovered dark-field
-STEM source used in the final figure. The processed 7.1-A HRTEM inset is
-excluded because its native calibrated mother image was not recovered.
+Only the source records and derived quantities used in the publication are
+included. Exploratory analyses and superseded intermediate exports are outside
+the scope of this release.
+
+## Integrity controls
+
+`scripts/validate_data.py` checks counts, endpoints, formulation closure,
+exchange measurements, and structural inputs. `scripts/verify_results.py`
+compares regenerated numerical outputs with `data/reference/`.
+`CHECKSUMS.sha256` covers all tracked processed data, reference targets,
+structures, and figure assets.

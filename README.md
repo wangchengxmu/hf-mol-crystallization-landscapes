@@ -1,19 +1,29 @@
-# Hf-MOL crystallization landscapes
+# Linker Conformational Flexibility in the Assembly of Hafnium Metal-Organic Layers
 
-This repository contains the curated data and reproducible analysis workflow
-for the accompanying study of automated Hf-carboxylate metal-organic layer
-crystallization.
+This repository contains the curated publication data and reproducible analysis
+workflow for the accompanying Hf-carboxylate metal-organic layer (MOL) study.
+It connects automated synthesis records, campaign-specific PXRD outcomes,
+composition-aware machine learning, AIMNet2 torsional profiles, site-equivalent
+linker-exchange fits, and linkage-coordinate calculations.
 
-The public workflow has two purposes:
+The repository is intentionally limited to the analysis used by the current
+manuscript. Superseded notebooks and exploratory model searches are excluded.
 
-1. reconstruct the experimentally supported NTB and BTB crystallization
-   landscapes and their validation; and
-2. reproduce the linker-exchange, cluster-linker preassociation, BBC target
-   localization, and finite-sheet Debye analyses reported in the manuscript.
+## What is reproduced
 
-Only the canonical publication workflow is retained here. Raw PXRD, NMR, and
-microscopy files will be deposited separately on Zenodo and linked by DOI
-before release.
+- Figure 1 molecular geometry and AIMNet2 torsional-energy panels.
+- Figure 3 five-component synthesis maps and retrospective reconstruction of
+  the recorded acquisition sequences.
+- Figure 4 site-equivalent Dai exchange fits, solution-speciation estimates,
+  linkage coordinates, and the conformational assembly-window illustration.
+- Supporting Hf-BBC PXRD/Debye and microscopy panels.
+- Numerical regression targets for model performance, common-domain positive
+  fractions, active-learning reconstruction, exchange fits, linkage
+  coordinates, and AIMNet2 profiles.
+
+Figure 2 is a static platform schematic and is retained as
+`assets/figure2/Figure_02_platform.svg`; it is not generated from numerical
+data.
 
 ## Reproduce the analysis
 
@@ -25,41 +35,76 @@ conda activate hf-mol-landscapes
 python scripts/reproduce_all.py
 ```
 
-This validates the curated tables, fits the linker-exchange model, regenerates
-Figures 2–5, runs the numerical regression tests, and verifies the checksums of
-all frozen publication inputs. Generated files are written under `outputs/`.
+If the environment already exists, update it with:
 
-## Validate the curated data
+```bash
+conda env update -n hf-mol-landscapes -f environment.yml --prune
+```
+
+Generated files are written under `outputs/`, which is intentionally ignored
+by Git. A complete run validates the curated inputs, regenerates all numerical
+figures, runs the unit tests, compares the results with frozen regression
+targets, and verifies input checksums.
+
+Individual checks can be run with:
 
 ```bash
 python scripts/validate_data.py
+python -m unittest discover -s tests -v
+python scripts/verify_results.py
+python scripts/checksums.py
 ```
 
-The validation checks sample counts, formulation closure, publication outcome
-counts, acquisition blocks, the exchange-measurement table, and the optimized
-BBC recipe.
+## Endpoint definitions
+
+The three modeled systems do not share one universal PXRD endpoint.
+
+- NTB and BTB use `MOL product detected by PXRD` as the modeled endpoint. The
+  historical Anderson-Darling Index greater than 1 was the operational
+  screening criterion, and the positive records correspond to MOL products.
+  The binary label does not establish phase purity.
+- BBC uses target-lattice presence, combining the target phase and mixtures
+  that contain its low-angle diffraction fingerprint.
+- The BTC table records 201 formulations, none assigned to the target Hf-BTC
+  MOL. BTC is not included in the five-component classifier comparison because
+  its campaign also varied auxiliary CTAB, BDC, and ethanol inputs.
+
+Accordingly, the NTB and BTB fields are linker-specific MOL crystallization
+scores, whereas the BBC field is a target-lattice score. These synthesis
+landscapes are not thermodynamic equilibrium phase diagrams.
+
+## Interpretation of the common-domain comparison
+
+The reported 92.7%, 68.3%, and 3.3% values are median model-positive fractions
+for NTB, BTB, and BBC, respectively, evaluated at a fixed score cutoff of 0.5.
+The reference compositions are sampled from a uniform Dirichlet measure
+restricted to the intersection of the observed componentwise fraction ranges.
+These values are model-dependent reference-domain summaries, not measured
+phase volumes or ligand-specific optimal thresholds.
 
 ## Repository layout
 
 ```text
-data/processed/   Curated, model-ready publication tables
-data/structures/  PXRD-constrained Hf-BBC structural model
-data/raw/         Zenodo download instructions only
-assets/           Frozen molecular-structure and microscopy panels
-docs/             Data definitions and scientific scope
-src/hf_mol/       Reusable analysis modules
-scripts/          Figure and validation entry points
-tests/            Numerical and provenance checks
-zenodo/           Deposit manifest template
+assets/             Frozen molecular, platform, and microscopy assets
+data/processed/     Curated model-ready publication tables
+data/reference/     Frozen numerical regression targets
+data/structures/    Hf-BBC structural model used for the Debye comparison
+data/raw/           Zenodo archive instructions only
+docs/               Data definitions, provenance, and claim boundaries
+scripts/canonical/  Current Figure 1, Figure 3, and Figure 4 workflows
+src/hf_mol/         Reusable validation and exchange-fit functions
+tests/              Dataset and numerical regression tests
+zenodo/             Validated raw-data release manifest
 ```
 
-## Scientific scope
+## Data availability
 
-The displayed probability fields are crystallization-outcome landscapes at
-fixed experimental conditions, not thermodynamic equilibrium phase diagrams.
-The Hf-BBC model is constrained by the experimental PXRD pattern and is not
-presented as a unique crystallographic refinement.
+Compact processed tables sufficient to reproduce the reported analyses are
+tracked here. Raw PXRD, NMR, microscopy, AIMNet2 trajectories, and sanitized
+automation-platform source files have been assembled as a validated Zenodo
+release candidate with sample crosswalks and SHA-256 checksums. The DOI will be
+added after the dataset record is published.
 
 The finite-monolayer Debye profile is calculated without a fitted zero shift.
-Experimental and calculated PXRD intensities are normalized independently, so
-their relative intensities are interpreted qualitatively.
+The Hf-BBC comparison supports a layered structural assignment but is not a
+unique crystallographic refinement.

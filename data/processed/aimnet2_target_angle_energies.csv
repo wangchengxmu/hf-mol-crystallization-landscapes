@@ -1,0 +1,5 @@
+system,target_definition,target_tolerance_deg,minimum_target_energy_kcal_mol,selected_equivalent_torsion_deg,coordinate_model,status,model_member_relative_energy_mean_kcal_mol,model_member_relative_energy_sd_kcal_mol
+BTC,symmetry-equivalent 51.4-degree plane angle,0.0,3.234338093229458,231.4,aryl-carboxyl torsion,interpolated target torsion=231.4 deg,,
+NTB,symmetry-equivalent 51.4-degree plane angle,0.0,0.1905658827705341,51.4,N-aryl backbone torsion,interpolated target torsion=51.4 deg,,
+BTB,symmetry-equivalent 51.4-degree plane angle,0.0,0.1584641321083208,128.6,central-aryl backbone torsion,interpolated target torsion=128.6 deg,,
+BBC,acute signed sum of two serial backbone torsions = 51.4 degrees,0.0,1.7063464731836933,,complete one-dimensional target-sum manifold with two simultaneously constrained BBC backbone torsions,sum branch=128.6 deg; d1=154.6 deg; d2=154.0 deg; Cartesian plane angle=52.352 deg,1.7063464730997997,0.5293923949289765

@@ -1,7 +1,7 @@
 [
   {
     "system": "BTC",
-    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\btc_2d.png",
+    "file": "assets/figure1/btc_2d.png",
     "image_size_px": [
       980,
       1056
@@ -24,7 +24,7 @@
   },
   {
     "system": "NTB",
-    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\ntb_2d.png",
+    "file": "assets/figure1/ntb_2d.png",
     "image_size_px": [
       998,
       1077
@@ -62,7 +62,7 @@
   },
   {
     "system": "BTB",
-    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\btb_2d.png",
+    "file": "assets/figure1/btb_2d.png",
     "image_size_px": [
       1004,
       1082
@@ -100,7 +100,7 @@
   },
   {
     "system": "BBC",
-    "file": "D:\\SynologyDrive\\Wave\\projects working on\\\u7518\u96e8\u6fdb\u8bba\u6587\\reanalysis\\outputs\\linker_2d_assets_v3\\bbc_2d.png",
+    "file": "assets/figure1/bbc_2d.png",
     "image_size_px": [
       1012,
       1091

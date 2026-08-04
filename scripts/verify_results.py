@@ -119,7 +119,7 @@ def main() -> None:
         ["system", "scenario"],
         atol=1.0e-9,
     )
-    print("All current-manuscript regression targets reproduced.")
+    print("All publication regression targets reproduced.")
 
 
 if __name__ == "__main__":

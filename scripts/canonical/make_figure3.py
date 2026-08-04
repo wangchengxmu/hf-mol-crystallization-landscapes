@@ -475,10 +475,10 @@ def main() -> None:
         "shared_column_wspace": 0.14,
         "triangle_scale": 1.06,
     }
-    (OUTPUT / "figure3_panel_layout_audit.json").write_text(
+    (OUTPUT / "Figure_03_panel_layout.json").write_text(
         json.dumps(layout, indent=2) + "\n", encoding="utf-8"
     )
-    base = OUTPUT / "figure3_phase_atlas_with_active_learning_v15"
+    base = OUTPUT / "Figure_03_synthesis_landscapes"
     figure.savefig(base.with_suffix(".png"), dpi=600, facecolor="white")
     figure.savefig(base.with_suffix(".pdf"), facecolor="white")
     figure.savefig(base.with_suffix(".svg"), facecolor="white")

@@ -23,9 +23,8 @@ identifiers to the deposited source records.
 - The Hf-BBC Debye comparison applies no fitted zero shift and is reported as
   structural support rather than a unique refinement.
 
-Only the source records and derived quantities used in the publication are
-included. Exploratory analyses and superseded intermediate exports are outside
-the scope of this release.
+The deposit contains only source records and derived quantities used in the
+publication.
 
 ## Integrity controls
 

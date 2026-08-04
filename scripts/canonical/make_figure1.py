@@ -797,7 +797,7 @@ def main() -> None:
         "Multistart relaxed energy profiles",
     )
 
-    base = OUTPUT / "Figure_01_geometry_flexibility_v29"
+    base = OUTPUT / "Figure_01_geometry_flexibility"
     figure.savefig(base.with_suffix(".png"), dpi=600, facecolor="white")
     figure.savefig(base.with_suffix(".pdf"), facecolor="white")
     figure.savefig(base.with_suffix(".svg"), facecolor="white")

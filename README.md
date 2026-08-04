@@ -6,8 +6,8 @@ It connects automated synthesis records, campaign-specific PXRD outcomes,
 composition-aware machine learning, AIMNet2 torsional profiles, site-equivalent
 linker-exchange fits, and linkage-coordinate calculations.
 
-The repository is intentionally limited to the analysis used by the current
-manuscript. Superseded notebooks and exploratory model searches are excluded.
+The repository is intentionally limited to the data, analysis, and source
+assets required to reproduce the publication results.
 
 ## What is reproduced
 
@@ -94,16 +94,16 @@ docs/               Data definitions, provenance, and claim boundaries
 scripts/canonical/  Current Figure 1, Figure 3, and Figure 4 workflows
 src/hf_mol/         Reusable validation and exchange-fit functions
 tests/              Dataset and numerical regression tests
-zenodo/             Validated raw-data release manifest
+zenodo/             Deposit-ready raw-data manifest
 ```
 
 ## Data availability
 
 Compact processed tables sufficient to reproduce the reported analyses are
 tracked here. Raw PXRD, NMR, microscopy, AIMNet2 trajectories, and sanitized
-automation-platform source files have been assembled as a validated Zenodo
-release candidate with sample crosswalks and SHA-256 checksums. The DOI will be
-added after the dataset record is published.
+automation-platform source files are organized in a deposit-ready Zenodo data
+package with sample crosswalks and SHA-256 checksums. The DOI will be added
+after the dataset record is published.
 
 The finite-monolayer Debye profile is calculated without a fitted zero shift.
 The Hf-BBC comparison supports a layered structural assignment but is not a

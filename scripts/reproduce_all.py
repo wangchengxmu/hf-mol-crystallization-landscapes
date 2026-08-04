@@ -29,7 +29,7 @@ def main() -> None:
     for command in COMMANDS:
         print(f"\n$ {' '.join(command)}", flush=True)
         subprocess.run(command, cwd=ROOT, check=True, env=environment)
-    print("\nCurrent manuscript analysis reproduced successfully.")
+    print("\nPublication analysis reproduced successfully.")
 
 
 if __name__ == "__main__":

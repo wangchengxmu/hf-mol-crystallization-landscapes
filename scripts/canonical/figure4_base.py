@@ -1,4 +1,4 @@
-"""Figure 4 v6: three linkage steps, a 3D activity projection, and the
+"""Figure 4 base: three linkage steps, a 3D activity projection, and the
 flexibility/reversibility interpretation.
 
 The exact reaction quotients are shown in panel a.  Panel b uses three reduced
@@ -581,7 +581,7 @@ def main() -> None:
     draw_3d_maps(fig, gs[1, :], frame)
     draw_positive_windows(fig.add_subplot(gs[2, 0]), frame)
     draw_energy(fig.add_subplot(gs[2, 1]))
-    base = OUTPUT / "figure4_three_step_reversibility_v6"
+    base = OUTPUT / "Figure_04_linkage_coordinate_base"
     fig.savefig(base.with_suffix(".png"), dpi=600, facecolor="white")
     fig.savefig(base.with_suffix(".pdf"), facecolor="white")
     fig.savefig(base.with_suffix(".svg"), facecolor="white")

@@ -2,7 +2,7 @@
 
 ## Exactly reproduced numerical results
 
-The regression suite checks the following current-manuscript values:
+The regression suite checks the following publication values:
 
 - grouped held-out ROC-AUC and balanced accuracy for NTB, BTB, and BBC;
 - fixed-cutoff common-domain positive fractions of 0.92696, 0.68296, and
@@ -23,5 +23,5 @@ The regression suite checks the following current-manuscript values:
   measured reaction free energies.
 - The finite-sheet Debye comparison is not a unique structural refinement.
 
-These boundaries are intentional and match the language of the current
-manuscript and Supporting Information.
+These boundaries are intentional and match the language of the publication
+and Supporting Information.

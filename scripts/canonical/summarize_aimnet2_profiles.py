@@ -44,7 +44,7 @@ def main() -> None:
     for system, torsion_class in PROFILES:
         path = SCANS / f"{system.lower()}__{slug(torsion_class)}__multistart_profile.csv"
         frame = pd.read_csv(path).sort_values("angle_target_deg")
-        energy = frame["relative_energy_kcal_mol"].to_numpy(dtype=float)
+        energy = frame["relative_energy_kcal_mol"].to_numpy(dtype=float, copy=True)
         energy -= np.nanmin(energy)
         angle = frame["angle_target_deg"].to_numpy(dtype=float)
         common = np.isclose(np.mod(angle, 5.0), 0.0, atol=1.0e-7)

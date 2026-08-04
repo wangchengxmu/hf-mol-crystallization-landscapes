@@ -1350,7 +1350,7 @@ def main() -> None:
     draw_activity_projection(fig, grid[1, :], frame)
     draw_positive_windows(fig, grid[2, 0], frame)
     draw_energy(fig.add_subplot(grid[2, 1]))
-    base_path = OUTPUT / "Figure_04_activity_reversibility_v32"
+    base_path = OUTPUT / "Figure_04_linkage_coordinates"
     fig.savefig(base_path.with_suffix(".png"), dpi=600, facecolor="white")
     fig.savefig(base_path.with_suffix(".pdf"), facecolor="white")
     fig.savefig(base_path.with_suffix(".svg"), facecolor="white")

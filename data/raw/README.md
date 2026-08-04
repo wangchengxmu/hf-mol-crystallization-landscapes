@@ -1,9 +1,8 @@
 # Raw-data archive
 
-Raw data are not duplicated in Git. A validated Zenodo release candidate was
-assembled on 2026-08-04; its payload names, sizes and SHA-256 checksums are
-recorded in `zenodo/release_manifest.csv`. The Zenodo DOI will be added here
-after the dataset record is published.
+Raw data are not duplicated in Git. The deposit-ready payload names, sizes,
+and SHA-256 checksums are recorded in `zenodo/release_manifest.csv`. The
+Zenodo DOI will be added here after the dataset record is published.
 
 The deposit contains:
 

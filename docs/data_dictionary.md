@@ -32,7 +32,7 @@ Every formulation table includes `analysis_endpoint`, `analysis_positive`, and
 
 `analysis_endpoint = mol_product_detected_by_pxrd` is the modeled endpoint. An
 Anderson-Darling Index greater than 1 was the historical operational screening
-criterion, and the positive records correspond to MOL products. The legacy
+criterion, and the positive records correspond to MOL products. The original
 `pxrd_outcome` strings are retained for traceability. This binary endpoint
 supports MOL crystallization landscapes but is not a phase-purity assignment.
 
@@ -83,7 +83,7 @@ the defined target-angle tolerance. The BBC two-torsion target penalty is
 
 ## Reference tables
 
-`data/reference/` contains frozen current-manuscript regression targets. They
+`data/reference/` contains frozen publication regression targets. They
 are compared with regenerated outputs by `scripts/verify_results.py` and are
 not additional experimental observations.
 

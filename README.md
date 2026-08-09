@@ -14,8 +14,9 @@ assets required to reproduce the publication results.
 - Figure 1 molecular geometry and AIMNet2 torsional-energy panels.
 - Figure 3 five-component synthesis maps and retrospective reconstruction of
   the recorded acquisition sequences.
-- Figure 4 site-equivalent Dai exchange fits, solution-speciation estimates,
-  linkage coordinates, and the conformational assembly-window illustration.
+- Figure 4 site-equivalent Dai exchange fits for NTB, BTB, BTC, and BBC,
+  solution-speciation estimates, linkage coordinates, and the conformational
+  assembly-window illustration.
 - Supporting Hf-BBC PXRD/Debye and microscopy panels.
 - Numerical regression targets for model performance, common-domain positive
   fractions, active-learning reconstruction, exchange fits, linkage
@@ -108,3 +109,10 @@ after the dataset record is published.
 The finite-monolayer Debye profile is calculated without a fitted zero shift.
 The Hf-BBC comparison supports a layered structural assignment but is not a
 unique crystallographic refinement.
+
+The linker-exchange comparison provides an apparent site-scale descriptor,
+not a complete crystallization model. BTC exchanges strongly but does not form
+the target Hf-BTC MOL under the screened conditions, consistent with an
+additional conformational requirement. BBC is represented by the monotonic
+low-loading regime; its nonmonotonic high-loading response is retained as a
+separate sensitivity analysis.

@@ -49,9 +49,10 @@ REFERENCE_PKA = {
 }
 
 # Site-level constants for Hf6-F + LCOOH <=> Hf6-L + HCOOH.  The uptake fit
-# uses x=3*C_linker/C_HCOOH and R=I_linker/(2*I_HCOO), so K is already on the
-# one-benzoate/one-formate convention.  BBC has no independent measurement;
-# its coordinate is shown with the BTB value as an explicit provisional proxy.
+# uses site-equivalent x and R coordinates, so K is already on the
+# one-benzoate/one-formate convention. The BBC value is the apparent
+# coefficient from its monotonic low-loading uptake regime; the full six-point
+# fit is retained separately as a sensitivity analysis.
 EXCHANGE_CONSTANTS = {
     "NTB": {
         "site_Kex": 7.159215674712173,
@@ -62,8 +63,11 @@ EXCHANGE_CONSTANTS = {
         "status": "measured",
     },
     "BBC": {
-        "site_Kex": 11.642870390584372,
-        "status": "BTB proxy; no independent BBC measurement",
+        "site_Kex": 1.4627598547,
+        "status": (
+            "measured apparent coefficient from the monotonic low-loading "
+            "BBC uptake regime"
+        ),
     },
 }
 
@@ -339,13 +343,19 @@ def main() -> None:
     all_scenarios.to_csv(
         OUTPUT / "activity_coordinate_sensitivity_scenarios.csv",
         index=False,
+        lineterminator="\n",
     )
     reference.to_csv(
         OUTPUT / "activity_coordinate_reference_formulations.csv",
         index=False,
+        lineterminator="\n",
     )
     summary = summarize_domains(all_scenarios)
-    summary.to_csv(OUTPUT / "activity_coordinate_domain_summary.csv", index=False)
+    summary.to_csv(
+        OUTPUT / "activity_coordinate_domain_summary.csv",
+        index=False,
+        lineterminator="\n",
+    )
     metadata = {
         "reference_pKa": REFERENCE_PKA,
         "scenarios": list(SCENARIOS),
@@ -365,8 +375,9 @@ def main() -> None:
             "Aqueous 25 C pKa values do not describe the 105 C mixed-solvent activities quantitatively.",
             "Hf hydrolysis, chloride, ion pairing, sequential linker pKa values, and activity coefficients are omitted.",
             "The coordinates omit condensed- or tethered-state activity ratios and are therefore concentration-based solution coordinates rather than complete reaction free energies.",
-            "BBC uses the BTB site exchange constant as a provisional proxy because no independent BBC value is available.",
+            "The BBC reference coordinate uses K_site,app=1.4628 from the monotonic low-loading regime. The all-six-point fit gives 3.2873 but is degraded by nonmonotonic higher-loading measurements.",
         ],
+        "bbc_all_six_point_sensitivity_K_site_app": 3.2873,
     }
     (OUTPUT / "activity_coordinate_metadata.json").write_text(
         json.dumps(metadata, indent=2),

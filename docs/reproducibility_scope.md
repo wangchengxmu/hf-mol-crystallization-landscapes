@@ -8,7 +8,8 @@ The regression suite checks the following publication values:
 - fixed-cutoff common-domain positive fractions of 0.92696, 0.68296, and
   0.03293;
 - cumulative active-learning map-reconstruction summaries;
-- site-equivalent Dai exchange fits for NTB and BTB;
+- site-equivalent Dai exchange fits for NTB, BTB, BTC, and both reported BBC
+  fit domains;
 - AIMNet2 torsional-profile summaries and target-angle energies; and
 - solution-speciation and linkage-coordinate domain summaries.
 
@@ -21,6 +22,9 @@ The regression suite checks the following publication values:
   with random or space-filling sampling efficiency.
 - The ideal-solution linkage coordinates are conditional descriptors, not
   measured reaction free energies.
+- The BBC low-loading coefficient is an apparent conditional descriptor. Its
+  nonmonotonic high-loading response is not described by the two-parameter
+  exchange model.
 - The finite-sheet Debye comparison is not a unique structural refinement.
 
 These boundaries are intentional and match the language of the publication

@@ -8,9 +8,10 @@ The deposit contains:
 
 - complete BTC, NTB, BTB, and BBC reaction-condition tables;
 - raw PXRD files and sample mapping;
-- raw linker-exchange NMR files and acquisition metadata;
+- raw NTB, BTB, BTC, and BBC linker-exchange NMR files and acquisition
+  metadata;
 - raw Hf-BBC microscopy source files used in the publication;
-- AIMNet2 structures, trajectories, logs, and model-member energies; and
+- AIMNet2 structures, trajectories, logs, and model-member energies;
 - sanitized automation-platform controller and hardware-source files; and
 - a DOI-associated snapshot of the frozen processed publication inputs.
 

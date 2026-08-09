@@ -15,9 +15,11 @@ identifiers to the deposited source records.
   target-lattice presence used as the binary modeled endpoint.
 - The BBC acquisition sequence contains 92 initial reactions followed by
   blocks of 12, 10, 10, and 10 reactions.
-- Linker uptake is fitted with the site-equivalent Dai equation. The fitted
-  coefficients are 7.1592 for NTB and 11.6429 for BTB and are not divided by
-  three after fitting.
+- Linker uptake is fitted with the site-equivalent Dai equation. The apparent
+  coefficients are 7.1592 for NTB, 11.6429 for BTB, 8.7341 for BTC, and
+  1.4628 for the monotonic low-loading BBC regime. The all-six-point BBC fit is
+  retained as a sensitivity result rather than used for the reference linkage
+  coordinates. No fitted coefficient is divided by three after fitting.
 - AIMNet2 multistart torsional envelopes give a BBC target-angle penalty of
   1.7063464732 kcal mol-1.
 - The Hf-BBC Debye comparison applies no fitted zero shift and is reported as

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMANDS = [
     [sys.executable, "scripts/validate_data.py"],
     [sys.executable, "scripts/fit_exchange.py"],
+    [sys.executable, "scripts/make_exchange_figures.py"],
     [sys.executable, "scripts/canonical/summarize_aimnet2_profiles.py"],
     [sys.executable, "scripts/canonical/make_figure1.py"],
     [sys.executable, "scripts/canonical/evaluate_active_learning.py"],

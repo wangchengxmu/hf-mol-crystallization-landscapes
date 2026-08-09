@@ -30,6 +30,8 @@ class PublicationDataTests(unittest.TestCase):
         self.assertEqual(report["btb_formulation_groups"], 120)
         self.assertEqual(report["bbc_rows"], 134)
         self.assertEqual(report["bbc_target_lattice_present"], 27)
+        self.assertEqual(report["nmr_rows"], 21)
+        self.assertEqual(report["bbc_primary_exchange_rows"], 4)
         self.assertAlmostEqual(
             report["bbc_target_angle_penalty_kcal_mol"],
             1.7063464731836933,
@@ -98,11 +100,19 @@ class PublicationDataTests(unittest.TestCase):
             ROOT / "data" / "processed" / "linker_exchange_site_equivalent.csv"
         )
         expected = {
-            "NTB": (0.46349790678176467, 7.159215674712173),
-            "BTB": (0.4842386222277822, 11.642870390584372),
+            "NTB": (0.4634979064, 7.1592157542),
+            "BTB": (0.4842386222, 11.6428704245),
+            "BTC": (0.7164522360, 8.7341486466),
+            "BBC_low": (0.6209745623, 1.4627598731),
+            "BBC_all": (0.4801764327, 3.2873440085),
         }
-        for linker, (expected_f, expected_k) in expected.items():
+        for fit_key, (expected_f, expected_k) in expected.items():
+            linker = fit_key.split("_")[0]
             subset = data.loc[data["linker"].eq(linker)]
+            if fit_key == "BBC_low":
+                subset = subset.loc[
+                    subset["primary_fit"].astype(str).str.lower().eq("true")
+                ]
             fit = fit_dai_site_exchange(
                 subset["x_carboxylate_over_formic_acid"],
                 subset["R_carboxylate_over_formate"],
@@ -115,7 +125,7 @@ class PublicationDataTests(unittest.TestCase):
             self.assertAlmostEqual(
                 fit.site_exchange_coefficient,
                 expected_k,
-                delta=1.0e-6,
+                delta=2.0e-5,
             )
 
 

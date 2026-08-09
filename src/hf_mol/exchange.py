@@ -15,6 +15,7 @@ class ExchangeFit:
     residual_sum_squares: float
     r_squared: float
     root_mean_square_error: float
+    parameter_correlation: float
 
     def as_dict(self) -> dict[str, float]:
         return asdict(self)
@@ -27,10 +28,12 @@ def dai_site_response(
 ) -> np.ndarray:
     """Evaluate the site-equivalent Dai uptake equation.
 
-    The independent variable is ``x = 3 C_linker / C_HCOOH`` and the measured
-    response is ``R = I_linker / (2 I_HCOO)``. Consequently, the fitted
-    coefficient is already defined per benzoate/formate site and must not be
-    divided by three after fitting.
+    The independent variable is ``x = 3 C_linker / C_HCOOH`` and the response
+    is the recovered benzoate/formate site ratio. For NTB and BTB this ratio
+    reduces to ``I_linker / (2 I_HCOO)`` for the resolved six-proton linker
+    signal. The corresponding resolved regions and proton counts are used for
+    BTC and BBC. Consequently, the fitted coefficient is already defined per
+    benzoate/formate site and must not be divided by three after fitting.
     """
     x = np.asarray(site_equivalent_ratio, dtype=float)
     f = float(accessible_fraction)
@@ -62,6 +65,8 @@ def fit_dai_site_exchange(
     residual_sum_squares = float(np.sum((y - predicted) ** 2))
     total_sum_squares = float(np.sum((y - np.mean(y)) ** 2))
     standard_errors = np.sqrt(np.diag(covariance))
+    denominator = float(np.sqrt(covariance[0, 0] * covariance[1, 1]))
+    correlation = float(covariance[0, 1] / denominator) if denominator else np.nan
     return ExchangeFit(
         accessible_fraction=float(parameters[0]),
         accessible_fraction_standard_error=float(standard_errors[0]),
@@ -70,4 +75,5 @@ def fit_dai_site_exchange(
         residual_sum_squares=residual_sum_squares,
         r_squared=1.0 - residual_sum_squares / total_sum_squares,
         root_mean_square_error=float(np.sqrt(residual_sum_squares / y.size)),
+        parameter_correlation=correlation,
     )

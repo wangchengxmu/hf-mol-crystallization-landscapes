@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset or code, please cite the accompanying article and this repository."
 title: "Linker Conformational Flexibility in the Assembly of Hafnium Metal-Organic Layers"
 type: software
-version: 0.2.0
+version: 0.3.0
 repository-code: "https://github.com/Wang-Group/hf-mol-crystallization-landscapes"
 authors:
   - family-names: Gan

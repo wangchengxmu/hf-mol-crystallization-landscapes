@@ -48,8 +48,8 @@
       "status": "measured"
     },
     "BBC": {
-      "site_Kex": 11.642870390584372,
-      "status": "BTB proxy; no independent BBC measurement"
+      "site_Kex": 1.4627598547,
+      "status": "measured apparent coefficient from the monotonic low-loading BBC uptake regime"
     }
   },
   "coordinate_sign": "chi = log10(Q) - log10(Kex) for the forward displacement Hf6-F + LCOOH <=> Hf6-L + HCOOH; larger chi means weaker forward linkage driving force and greater exchange reversibility",
@@ -59,6 +59,7 @@
     "Aqueous 25 C pKa values do not describe the 105 C mixed-solvent activities quantitatively.",
     "Hf hydrolysis, chloride, ion pairing, sequential linker pKa values, and activity coefficients are omitted.",
     "The coordinates omit condensed- or tethered-state activity ratios and are therefore concentration-based solution coordinates rather than complete reaction free energies.",
-    "BBC uses the BTB site exchange constant as a provisional proxy because no independent BBC value is available."
-  ]
+    "The BBC reference coordinate uses K_site,app=1.4628 from the monotonic low-loading regime. The all-six-point fit gives 3.2873 but is degraded by nonmonotonic higher-loading measurements."
+  ],
+  "bbc_all_six_point_sensitivity_K_site_app": 3.2873
 }

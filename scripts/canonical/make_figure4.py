@@ -13,6 +13,7 @@ from matplotlib.gridspec import GridSpec
 from matplotlib.lines import Line2D
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.text import Text
 import numpy as np
 import pandas as pd
 
@@ -22,6 +23,38 @@ import figure4_base as base
 ROOT = Path(__file__).resolve().parents[2]
 base.DATA = ROOT / "outputs" / "linkage" / "activity_coordinate_reference_formulations.csv"
 OUTPUT = ROOT / "outputs" / "figure4"
+
+
+GRAY_TEXT_COLORS = {
+    "#222A2D",
+    "#26363A",
+    "#334347",
+    "#354347",
+    "#46575D",
+    "#4C595D",
+    "#526266",
+    "#536064",
+    "#566268",
+    "#56686D",
+    "#5C676B",
+    "#5D797D",
+    "#607176",
+    "#667378",
+    "#728589",
+    "#9AA8AB",
+    "#AEB7BA",
+}
+
+
+def blacken_gray_text(fig) -> None:
+    """Use black for explanatory text while preserving chemical accent colors."""
+    for artist in fig.findobj(match=Text):
+        try:
+            color = matplotlib.colors.to_hex(artist.get_color()).upper()
+        except (TypeError, ValueError):
+            continue
+        if color in GRAY_TEXT_COLORS:
+            artist.set_color("#000000")
 
 
 def panel_label(ax, letter: str, title: str) -> None:
@@ -446,13 +479,10 @@ def formate_cap(
     y_scale = physical_y_scale(ax)
     if direction == "right":
         end = (node[0] + 0.034, node[1])
-        text_offset = (0.001, 0.030 * y_scale)
     elif direction == "left":
         end = (node[0] - 0.034, node[1])
-        text_offset = (-0.001, 0.030 * y_scale)
     else:
         end = (node[0], node[1] + 0.027 * y_scale)
-        text_offset = (0.026, 0.014 * y_scale)
     ax.plot(
         [node[0], end[0]],
         [node[1], end[1]],
@@ -470,16 +500,6 @@ def formate_cap(
         edgecolors="#A56B18",
         linewidths=0.60,
         zorder=5,
-    )
-    ax.text(
-        end[0] + text_offset[0],
-        end[1] + text_offset[1],
-        r"O$_2$CH",
-        fontsize=4.15,
-        color="#8B5C18",
-        ha="center",
-        va="center",
-        zorder=6,
     )
 
 
@@ -504,22 +524,6 @@ def node_linker_bond(
         solid_capstyle="round",
         zorder=2,
     )
-    midpoint = (
-        (node[0] + attachment[0]) / 2,
-        (node[1] + attachment[1]) / 2,
-    )
-    ax.text(
-        midpoint[0],
-        midpoint[1] + 0.030 * physical_y_scale(ax),
-        r"O$_2$C",
-        fontsize=4.2,
-        color="#8B5C18",
-        ha="center",
-        va="center",
-        zorder=6,
-    )
-
-
 def open_pair_enclosure(
     ax,
     node: tuple[float, float],
@@ -555,17 +559,17 @@ def reaction_cartoon(ax, y: float, kind: int) -> None:
     """Chemically explicit formate-for-linker exchange cartoons."""
     if kind == 1:
         node_r = (0.073, y)
-        linker_r = (0.151, y)
+        linker_r = (0.171, y)
         mol_tag(ax, (0.025, y), node_r)
         hf6_cluster_icon(ax, node_r)
         formate_cap(ax, node_r, direction="right")
-        ax.text(0.119, y, "+", fontsize=7.4, va="center", ha="center")
+        ax.text(0.128, y, "+", fontsize=7.4, va="center", ha="center")
         linker_icon(ax, linker_r, orientation=np.pi)
-        ax.text(0.151, y - 0.080, r"L-CO$_2$H", fontsize=4.8, ha="center")
-        equilibrium_arrow(ax, (0.190, y), (0.218, y))
-        node_p = (0.272, y)
-        linker_p = (0.316, y)
-        mol_tag(ax, (0.238, y), node_p)
+        ax.text(0.171, y - 0.080, r"L-CO$_2$H", fontsize=4.8, ha="center")
+        equilibrium_arrow(ax, (0.198, y), (0.226, y))
+        node_p = (0.280, y)
+        linker_p = (0.324, y)
+        mol_tag(ax, (0.246, y), node_p)
         node_linker_bond(
             ax,
             node_p,
@@ -579,7 +583,7 @@ def reaction_cartoon(ax, y: float, kind: int) -> None:
             orientation=np.pi,
             connected_arm=0,
         )
-        ax.text(0.348, y, "+ HCOOH", fontsize=5.35, va="center")
+        ax.text(0.356, y, "+ HCOOH", fontsize=5.35, va="center")
     elif kind == 2:
         linker_r = (0.073, y)
         node_r = (0.151, y)
@@ -644,24 +648,24 @@ def draw_equations(ax) -> None:
     panel_label(ax, "a", "Formate exchange in three elementary linkage steps")
     rows = [
         (
-            0.825,
-            "free-linker capture",
+            0.815,
+            r"free-linker-capture reaction quotient, $Q_L$",
             r"$Q_L=\dfrac{a(\mathrm{MOL{-}Hf_6{-}L})\,a(\mathrm{HCOOH})}"
             r"{a(\mathrm{MOL{-}Hf_6})\,a(\mathrm{LCOOH})}$",
             r"$\chi_L=\log_{10}\dfrac{a(\mathrm{HCOOH})}{a(\mathrm{LCOOH})}"
             r"-\log_{10}K_L$",
         ),
         (
-            0.505,
-            "free-SBU capture",
+            0.515,
+            r"free-node-capture reaction quotient, $Q_{\mathrm{SBU}}$",
             r"$Q_{\mathrm{SBU}}=\dfrac{a(\mathrm{MOL{-}L{-}Hf_6})\,a(\mathrm{HCOOH})}"
             r"{a(\mathrm{MOL{-}LCOOH})\,a(\mathrm{Hf_6})}$",
             r"$\chi_{\mathrm{SBU}}=\log_{10}\dfrac{a(\mathrm{HCOOH})}"
             r"{a(\mathrm{Hf_6})}-\log_{10}K_L$",
         ),
         (
-            0.185,
-            "intralayer loop closure",
+            0.215,
+            r"intralayer-loop-closure reaction quotient, $Q_{\mathrm{loop}}$",
             r"$Q_{\mathrm{loop}}=\dfrac{a(\mathrm{MOL{-}closed})\,a(\mathrm{HCOOH})}"
             r"{a(\mathrm{MOL{-}open})}$",
             r"$\chi_{\mathrm{loop}}=\log_{10}a(\mathrm{HCOOH})"
@@ -671,27 +675,21 @@ def draw_equations(ax) -> None:
     for idx, (y, title, quotient, coordinate) in enumerate(rows, start=1):
         ax.add_patch(
             FancyBboxPatch(
-                (0.01, y - 0.118),
+                (0.01, y - 0.135),
                 0.680,
-                0.238,
+                0.270,
                 boxstyle="round,pad=0.006,rounding_size=0.010",
                 facecolor="#F7F9F9",
                 edgecolor="#D6DDDF",
                 linewidth=0.65,
             )
         )
-        reaction_cartoon(ax, y - 0.002, idx)
-        ax.plot(
-            [0.405, 0.405],
-            [y - 0.085, y + 0.077],
-            color="#D8DFE1",
-            linewidth=0.55,
-        )
+        reaction_cartoon(ax, y - 0.020, idx)
         ax.text(
             0.012,
-            y + 0.118,
+            y + 0.128,
             f"{idx}. {title}",
-            fontsize=6.6,
+            fontsize=6.45,
             fontweight="bold",
             va="top",
             color="#26363A",
@@ -707,9 +705,9 @@ def draw_equations(ax) -> None:
         )
     ax.add_patch(
         FancyBboxPatch(
-            (0.700, 0.052),
+            (0.700, 0.065),
             0.292,
-            0.904,
+            0.885,
             boxstyle="round,pad=0.007,rounding_size=0.010",
             facecolor="#F4F7F8",
             edgecolor="#C9D4D6",
@@ -744,8 +742,8 @@ def draw_equations(ax) -> None:
             r"+[\mathrm{LCOO^-}]+[\mathrm{OH^-}]$"
         ),
         r"$a_i\approx[i]/(1\ \mathrm{mol\,L^{-1}})$",
-        r"$K_L=7.16\ (\mathrm{NTB}),\ 11.64\ (\mathrm{BTB})$",
-        r"$K_L(\mathrm{BBC})=11.64\ \mathrm{(BTB\ sensitivity\ proxy)}$",
+        r"$K_L\equiv K_{\mathrm{site,app}}$: apparent linker-for-formate exchange",
+        r"NTB 7.16; BTB 11.64; BBC 1.46 (low-loading regime)",
     ]
     y_positions = [
         0.842,
@@ -765,7 +763,11 @@ def draw_equations(ax) -> None:
             0.714,
             y_value,
             line,
-            fontsize=4.86 if y_value != 0.565 else 4.38,
+            fontsize=(
+                4.42
+                if y_value in (0.180, 0.105)
+                else (4.38 if y_value == 0.565 else 4.86)
+            ),
             va="center",
             color="#354347",
         )
@@ -1034,7 +1036,7 @@ def draw_activity_projection(fig, spec, frame: pd.DataFrame) -> None:
             markeredgecolor="white",
             markeredgewidth=0.65,
             markersize=5.3,
-            label="modeled positive",
+            label="target MOL",
         ),
         Line2D(
             [0],
@@ -1045,7 +1047,7 @@ def draw_activity_projection(fig, spec, frame: pd.DataFrame) -> None:
             markeredgecolor="#1C2428",
             markeredgewidth=0.65,
             markersize=5.0,
-            label="modeled negative",
+            label="other outcome",
         ),
     ]
     holder.legend(
@@ -1084,18 +1086,19 @@ def draw_positive_windows(fig, spec, frame: pd.DataFrame) -> None:
     panel_label(
         holder,
         "c",
-        "Modeled-positive formic-acid window",
+        "MOL-positive formic-acid window",
     )
-    left = holder.inset_axes([0.00, 0.14, 0.18, 0.55])
-    right = holder.inset_axes([0.235, 0.14, 0.755, 0.55])
+    left = holder.inset_axes([0.00, 0.14, 0.22, 0.55])
+    right = holder.inset_axes([0.285, 0.14, 0.705, 0.55])
     rows = {"NTB": 2, "BTB": 1, "BBC": 0}
     for axis in (left, right):
-        axis.set_xscale("log")
         axis.set_ylim(-0.55, 2.55)
         axis.spines[["top", "right", "left"]].set_visible(False)
         axis.tick_params(axis="y", length=0)
         axis.grid(axis="x", which="major", color="#DDE1E2", lw=0.55)
-    left.set_xlim(3.7e-4, 7.5e-4)
+    left.set_xscale("linear")
+    right.set_xscale("log")
+    left.set_xlim(3.8e-4, 6.2e-4)
     right.set_xlim(0.35, 18.0)
     right.axvspan(0.35, 0.75, color="#F2A65A", alpha=0.17, lw=0)
     right.axvspan(10.0, 18.0, color="#6E8EA6", alpha=0.15, lw=0)
@@ -1140,7 +1143,7 @@ def draw_positive_windows(fig, spec, frame: pd.DataFrame) -> None:
     ):
         label.set_color(base.COLORS[system])
         label.set_fontweight("bold")
-    left.set_xticks([4e-4, 6e-4], ["0.0004", "0.0006"])
+    left.set_xticks([5e-4], ["0.0005"])
     right.set_xticks([0.5, 1, 5, 10], ["0.5", "1", "5", "10"])
     left.minorticks_off()
     right.minorticks_off()
@@ -1325,7 +1328,13 @@ def main() -> None:
     plt.rcParams.update(
         {
             "font.family": "Arial",
+            "font.sans-serif": ["Arial"],
             "font.size": 7.0,
+            "mathtext.fontset": "custom",
+            "mathtext.rm": "Arial",
+            "mathtext.it": "Arial:italic",
+            "mathtext.bf": "Arial:bold",
+            "mathtext.sf": "Arial",
             "axes.linewidth": 0.75,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
@@ -1339,7 +1348,7 @@ def main() -> None:
         figure=fig,
         height_ratios=[1.78, 1.22, 1.02],
         width_ratios=[0.78, 1.22],
-        hspace=0.25,
+        hspace=0.085,
         wspace=0.21,
         left=0.060,
         right=0.987,
@@ -1350,7 +1359,8 @@ def main() -> None:
     draw_activity_projection(fig, grid[1, :], frame)
     draw_positive_windows(fig, grid[2, 0], frame)
     draw_energy(fig.add_subplot(grid[2, 1]))
-    base_path = OUTPUT / "Figure_04_linkage_coordinates"
+    blacken_gray_text(fig)
+    base_path = OUTPUT / "Figure_04_activity_reversibility_v43"
     fig.savefig(base_path.with_suffix(".png"), dpi=600, facecolor="white")
     fig.savefig(base_path.with_suffix(".pdf"), facecolor="white")
     fig.savefig(base_path.with_suffix(".svg"), facecolor="white")

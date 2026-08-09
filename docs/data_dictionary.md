@@ -57,18 +57,27 @@ have `analysis_positive = false`. Historical classes are retained in
 
 ## Linker-exchange table
 
-`linker_exchange_site_equivalent.csv` contains five NTB and five BTB uptake
-measurements. The fitted Dai response uses
+`linker_exchange_site_equivalent.csv` contains five NTB, five BTB, five BTC,
+and six BBC uptake measurements. The fitted Dai response uses
 
 ```text
 x = 3 C_linker / C_HCOOH
-R = I_linker / (2 I_HCOO)
+R = recovered benzoate/formate site-equivalent ratio
 R = f K x / [1 + (1 - f) K x]
 ```
 
-The factors of three and two put the axes on benzoate/formate site equivalents.
-The fitted site coefficients are used directly: `K = 7.1592` for NTB and
-`K = 11.6429` for BTB. No additional division by three is applied.
+For NTB and BTB, the resolved six-proton linker signal gives
+`R = I_linker/(2 I_HCOO)`. The corresponding resolved linker regions and
+proton counts are used for BTC and BBC. The factor of three in `x` places all
+four tritopic linkers on the same benzoate/formate site scale.
+
+The primary apparent site coefficients are `K_site,app = 7.1592` for NTB,
+`11.6429` for BTB, `8.7341` for BTC, and `1.4628` for BBC. The BBC primary fit
+uses the four monotonic low-loading measurements with molecular linker/FA
+ratios no greater than 0.667. A fit to all six BBC measurements gives
+`K_site,app = 3.2873` with substantially poorer R-squared and leave-one-out
+Q-squared values and is retained only as a sensitivity analysis. No additional
+division by three is applied to any fitted coefficient.
 
 ## AIMNet2 tables
 

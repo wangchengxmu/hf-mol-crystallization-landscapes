@@ -58,25 +58,26 @@ def compare_exchange() -> None:
             encoding="utf-8"
         )
     )
-    for linker in ("NTB", "BTB"):
+    for fit_key in ("NTB", "BTB", "BTC", "BBC_low", "BBC_all"):
         for key in (
-            "f",
-            "f_standard_error",
-            "K",
-            "K_standard_error",
+            "accessible_fraction",
+            "accessible_fraction_standard_error",
+            "site_exchange_coefficient",
+            "site_exchange_coefficient_standard_error",
             "residual_sum_squares",
-            "R_squared",
-            "root_mean_square_error",
+            "r_squared",
+            "site_ratio_rmse",
+            "loo_q_squared",
         ):
             if not np.isclose(
-                float(observed[linker][key]),
-                float(expected[linker][key]),
+                float(observed["fits"][fit_key][key]),
+                float(expected["fits"][fit_key][key]),
                 # curve_fit termination can vary slightly across SciPy builds.
                 # This remains far tighter than the precision reported publicly.
                 rtol=5.0e-8,
                 atol=1.0e-9,
             ):
-                raise AssertionError(f"Exchange mismatch for {linker}:{key}")
+                raise AssertionError(f"Exchange mismatch for {fit_key}:{key}")
 
 
 def main() -> None:

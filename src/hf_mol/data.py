@@ -83,8 +83,16 @@ def validate_publication_data() -> dict[str, object]:
     if int(boolean_values(bbc["analysis_positive"]).sum()) != 27:
         raise ValueError("Unexpected BBC target-lattice count")
 
-    if nmr.groupby("linker").size().to_dict() != {"BTB": 5, "NTB": 5}:
+    expected_nmr_counts = {"BBC": 6, "BTB": 5, "BTC": 5, "NTB": 5}
+    if nmr.groupby("linker").size().to_dict() != expected_nmr_counts:
         raise ValueError("Unexpected linker-exchange sample counts")
+    bbc_primary = nmr.loc[
+        nmr["linker"].eq("BBC") & boolean_values(nmr["primary_fit"])
+    ]
+    if len(bbc_primary) != 4 or bbc_primary[
+        "solution_linker_to_formic_acid_ratio"
+    ].max() > 0.667 + 1.0e-12:
+        raise ValueError("Unexpected BBC low-loading fit domain")
     if not np.isclose(
         optimized[FRACTION_COLUMNS].sum(axis=1).iloc[0],
         1.0,
@@ -131,6 +139,8 @@ def validate_publication_data() -> dict[str, object]:
         "bbc_class_counts": bbc_counts,
         "bbc_target_lattice_present": int(bbc["target_lattice_present"].sum()),
         "nmr_rows": len(nmr),
+        "nmr_linker_counts": expected_nmr_counts,
+        "bbc_primary_exchange_rows": len(bbc_primary),
         "structural_pxrd_rows": len(structural_pxrd),
         "reflection_rows": len(reflections),
         "aimnet2_target_systems": len(target_energies),

@@ -27,5 +27,6 @@ The regression suite checks the following publication values:
   exchange model.
 - The finite-sheet Debye comparison is not a unique structural refinement.
 
-These boundaries are intentional and match the language of the publication
-and Supporting Information.
+The [solvent-DFT integration workflow](../calculations/solvent_dft/README.md)
+distinguishes numerical reproducibility of the integrals from the physical
+accuracy of the fitted torsional surfaces.

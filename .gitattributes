@@ -21,3 +21,12 @@
 *.tif binary
 *.tiff binary
 *.pdf binary
+
+# These sources and reference tables are compared to byte hashes in the DFT supplement.
+calculations/solvent_dft/reference/** -text
+calculations/solvent_dft/source/** -text
+calculations/solvent_dft/cache_generation_provenance/*.py -text
+calculations/solvent_dft/cache_generation_provenance/SHA256SUMS text eol=lf
+calculations/solvent_dft/reference/**/*.csv whitespace=cr-at-eol
+calculations/solvent_dft/source/**/coupled_target_minimizer_20261121.py whitespace=-blank-at-eof
+calculations/solvent_dft/source/**/diagnose_btc_current_population_fast_v2_20261123.py whitespace=-blank-at-eof

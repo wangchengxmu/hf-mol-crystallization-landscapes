@@ -1,0 +1,499 @@
+{
+  "status": "PASS",
+  "target": "one specified arm, acute central to O-C-O plane, 51.4 +/- 5 degrees",
+  "temperature_K": 378.15,
+  "total_new_dft": 0,
+  "total_new_fits": 0,
+  "total_fresh_predictions": 524288,
+  "scope": "Numerical reproducibility on fixed torsional models, not experimental validation.",
+  "groups": [
+    {
+      "linker": "BTB",
+      "bins": 1024,
+      "seed": 20261123,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "09fe2eb108ad76b57bec4450426abe712f693d3afef70a549cfbdb2ba28abe69",
+      "proposal_sha256": "ac1b52170276228e0ca3e10657456cfb1e9ddb4dccfa5b53f48d3e8f5a23232e",
+      "reference_sha256": "d0e5955d659b2ac3a5873cefaf6275a84f9fa1b833594a1d82c374936b6abe4f",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.14285396281836452,
+        "upper": 0.14688188782360712,
+        "unresolved_mass": 0.004027925005242609,
+        "effective_sample_size": 65522.76057997833
+      },
+      "reference_statistics": {
+        "lower": 0.14285396281836452,
+        "upper": 0.14688188782360712,
+        "unresolved_mass": 0.004027925005242609,
+        "effective_sample_size": 65522.76057997833
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BTB",
+      "bins": 1024,
+      "seed": 20261124,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "09fe2eb108ad76b57bec4450426abe712f693d3afef70a549cfbdb2ba28abe69",
+      "proposal_sha256": "ac1b52170276228e0ca3e10657456cfb1e9ddb4dccfa5b53f48d3e8f5a23232e",
+      "reference_sha256": "0b5f3ce6ba839368d7f8b184654b968f4d2696d4684c69cc40880153a011f83d",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.1421325202007083,
+        "upper": 0.14641995875987773,
+        "unresolved_mass": 0.004287438559169434,
+        "effective_sample_size": 65522.74484677572
+      },
+      "reference_statistics": {
+        "lower": 0.1421325202007083,
+        "upper": 0.14641995875987773,
+        "unresolved_mass": 0.004287438559169434,
+        "effective_sample_size": 65522.74484677572
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BTB",
+      "bins": 2048,
+      "seed": 20261123,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "09fe2eb108ad76b57bec4450426abe712f693d3afef70a549cfbdb2ba28abe69",
+      "proposal_sha256": "64fec548af5e997fb4711400a4b7ce99883e52243c0ebb22ac9f7c025aa28305",
+      "reference_sha256": "f8b275377f7eca33633918cfd26aac7aa112e99b98b7cb80a9ca376358968bab",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.1428420008555273,
+        "upper": 0.14687069772191247,
+        "unresolved_mass": 0.004028696866385149,
+        "effective_sample_size": 65532.703457011376
+      },
+      "reference_statistics": {
+        "lower": 0.1428420008555273,
+        "upper": 0.14687069772191247,
+        "unresolved_mass": 0.004028696866385149,
+        "effective_sample_size": 65532.703457011376
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BTB",
+      "bins": 2048,
+      "seed": 20261124,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "09fe2eb108ad76b57bec4450426abe712f693d3afef70a549cfbdb2ba28abe69",
+      "proposal_sha256": "64fec548af5e997fb4711400a4b7ce99883e52243c0ebb22ac9f7c025aa28305",
+      "reference_sha256": "7e0c2e47dcaa7dc829acffb0828aa812634279ec0cba20412781e092af119963",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.14213613241590656,
+        "upper": 0.14642271477246477,
+        "unresolved_mass": 0.0042865823565582176,
+        "effective_sample_size": 65532.68853395385
+      },
+      "reference_statistics": {
+        "lower": 0.14213613241590656,
+        "upper": 0.14642271477246477,
+        "unresolved_mass": 0.0042865823565582176,
+        "effective_sample_size": 65532.68853395385
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BBC",
+      "bins": 1024,
+      "seed": 20261123,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "60a632deddd17d38a3e8375d4b38b1ecdc9799bc565478194199c26c22442263",
+      "proposal_sha256": "1a535c020ed7d70fcf032683d43f160164d8036bde98f9ff1c2be0b760e419a5",
+      "reference_sha256": "e9c0f6ead14f26ee339f4df0b88d33cd2b4ec9f357138fe5ad0ab6e238f57d3e",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.090989047582086,
+        "upper": 0.090989047582086,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65516.413466923535
+      },
+      "reference_statistics": {
+        "lower": 0.090989047582086,
+        "upper": 0.090989047582086,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65516.413466923535
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BBC",
+      "bins": 1024,
+      "seed": 20261124,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "60a632deddd17d38a3e8375d4b38b1ecdc9799bc565478194199c26c22442263",
+      "proposal_sha256": "1a535c020ed7d70fcf032683d43f160164d8036bde98f9ff1c2be0b760e419a5",
+      "reference_sha256": "5774874cf2a8862a54a555cb8edd6c24c90c7768618f944b53d1484a42a9567d",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.09245657052160074,
+        "upper": 0.09245657052160074,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65516.48366989043
+      },
+      "reference_statistics": {
+        "lower": 0.09245657052160074,
+        "upper": 0.09245657052160074,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65516.48366989043
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BBC",
+      "bins": 2048,
+      "seed": 20261123,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "60a632deddd17d38a3e8375d4b38b1ecdc9799bc565478194199c26c22442263",
+      "proposal_sha256": "f995bae8956ff43814734c0f19806bc9b0e8bb5b31fc3f147f71549e8304c2b9",
+      "reference_sha256": "3aede7b80272d7d3ee0bf8ce7e81594df199e3924879f511a36de7e48163e796",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.09100185951101675,
+        "upper": 0.09100185951101675,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65531.11067600815
+      },
+      "reference_statistics": {
+        "lower": 0.09100185951101675,
+        "upper": 0.09100185951101675,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65531.11067600815
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    },
+    {
+      "linker": "BBC",
+      "bins": 2048,
+      "seed": 20261124,
+      "n_drawn": 65536,
+      "n_fresh_predictions": 65536,
+      "n_reused_prefix_predictions": 0,
+      "n_new_dft": 0,
+      "selected_energy_family": "separable",
+      "model_sha256": "60a632deddd17d38a3e8375d4b38b1ecdc9799bc565478194199c26c22442263",
+      "proposal_sha256": "f995bae8956ff43814734c0f19806bc9b0e8bb5b31fc3f147f71549e8304c2b9",
+      "reference_sha256": "443ddb8d74e5fd59cf3cf2f9180128626efd398f16e7b40c542132374477de6b",
+      "array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "fresh_statistics": {
+        "lower": 0.0924393458242738,
+        "upper": 0.0924393458242738,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65531.09927805405
+      },
+      "reference_statistics": {
+        "lower": 0.0924393458242738,
+        "upper": 0.0924393458242738,
+        "unresolved_mass": 0.0,
+        "effective_sample_size": 65531.09927805405
+      },
+      "max_abs_probability_difference": 0.0,
+      "probability_abs_tolerance": 1e-11
+    }
+  ]
+}

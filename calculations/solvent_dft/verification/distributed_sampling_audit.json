@@ -1,0 +1,617 @@
+{
+  "status": "PASS",
+  "archive_name": "hf-mol-solvent-dft-v1.zip",
+  "archive_sha256": "f670b148b11c3ec87675ed2ae9a9bebd1639e7bdde92fdd0f4fb58b4dca64c6e",
+  "fresh_draws_verified": 524288,
+  "predecessor_prefixes_verified": 8,
+  "groups": [
+    {
+      "linker": "BTB",
+      "seed": 20261123,
+      "bins": 1024,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "b1f0c4dbbb69ea5723d671d351e61695b382ca67edcdd3556013382bdbb8c4f3",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BTB",
+      "seed": 20261124,
+      "bins": 1024,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "68f39dd29e1a42eef1f2b97861a9b03acdf00b5184f78bf8307484442222c32d",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BTB",
+      "seed": 20261123,
+      "bins": 2048,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "f1be6ebe518a3f21ae966fbf14996ced735cd4c1bb54da480dd7e58a714f5415",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BTB",
+      "seed": 20261124,
+      "bins": 2048,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "02a99d5c47fa92db4ac592cc6b5334f59e3ea2ecd5fc47e42a065f6996d266b1",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BBC",
+      "seed": 20261123,
+      "bins": 1024,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "bcb620c464f812514e1a50279d8c576df8432b5d15ff997a21b63e6601d0d263",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BBC",
+      "seed": 20261124,
+      "bins": 1024,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "77573f53b2652d963e03db3258f23991280563c16a43ee730bc24c61684a5095",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BBC",
+      "seed": 20261123,
+      "bins": 2048,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "6011dfa1e6b417919b60efe99b7bc12870f80ca5a3da9f5162a6daed3298d664",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    },
+    {
+      "linker": "BBC",
+      "seed": 20261124,
+      "bins": 2048,
+      "precursor_n": 16384,
+      "final_n": 65536,
+      "precursor_sha256": "8950b421962dd5e48417d409f2c67cf8b6ae73e212ac3a320d0b34446d07b8ff",
+      "precursor_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      },
+      "final_array_comparisons": {
+        "q": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "log_density": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-12
+        },
+        "raw_primary": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "raw_physical": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "nearest_training_rms_deg": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-10
+        },
+        "energy_separable": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_within": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        },
+        "energy_coupled": {
+          "max_abs_difference": 0.0,
+          "abs_tolerance": 1e-08
+        }
+      }
+    }
+  ]
+}

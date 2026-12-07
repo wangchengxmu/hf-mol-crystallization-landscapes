@@ -81,16 +81,20 @@ division by three is applied to any fitted coefficient.
 
 ## AIMNet2 tables
 
-`aimnet2_profiles/` contains compact multistart torsional envelopes used to
-regenerate Figure 1. `candidate_archive_name` identifies the selected raw NPZ
-record by basename; the complete trajectory archives will be deposited on
-Zenodo.
+`aimnet2_profiles/` contains multistart torsional-energy envelopes.
+`candidate_archive_name` identifies the selected raw NPZ by basename in the
+[trajectory deposit](https://doi.org/10.5281/zenodo.21867906).
 
 `aimnet2_target_angle_energies.csv` gives the minimum energy found within
 the defined target-angle tolerance. The BBC two-torsion target penalty is
 1.7063464732 kcal mol-1.
 
 ## Reference tables
+
+For the coupled solvent-DFT torsion models, use the
+[solvent-DFT dataset guide](../calculations/solvent_dft/README.md). Its
+energy convention and plane-angle definition are independent of the
+AIMNet2 profile tables.
 
 `data/reference/` contains frozen publication regression targets. They
 are compared with regenerated outputs by `scripts/verify_results.py` and are

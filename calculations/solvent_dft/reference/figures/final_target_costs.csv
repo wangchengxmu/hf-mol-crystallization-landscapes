@@ -1,0 +1,5 @@
+linker,fitted_target_cost_kcal_mol,direct_DFT_target_cost_kcal_mol,fitted_starts,fitted_feasible,fitted_source,direct_source
+BTC,3.3474484474185946,3.1862684609384977,24,24,analysis/target_search/BTC_target.json,solvent_results_si_20261118_v6/solvent_target_summary.csv
+NTB,0.10857731725353031,0.10055211813253107,20,20,analysis/target_search/NTB_target.json,solvent_results_si_20261118_v6/solvent_target_summary.csv
+BTB,0.13727245948530253,0.14305960981108548,22,22,analysis/target_search/BTB_target.json,solvent_results_si_20261118_v6/solvent_target_summary.csv
+BBC,0.25077803379045005,0.283709583613111,22,22,analysis/target_search/BBC_target.json,solvent_results_si_20261118_v6/solvent_target_summary.csv

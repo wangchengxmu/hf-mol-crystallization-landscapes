@@ -25,8 +25,10 @@ identifiers to the deposited source records.
 - The Hf-BBC Debye comparison applies no fitted zero shift and is reported as
   structural support rather than a unique refinement.
 
-The deposit contains only source records and derived quantities used in the
-publication.
+Solvent-DFT observations are grouped by linker: BTC (137), NTB (460), BTB
+(83), and BBC (107). The neutral-linker calculations used implicit DMF.
+See the [energy and population definitions](../calculations/solvent_dft/README.md)
+before comparing these results with the AIMNet2 torsion envelopes.
 
 ## Integrity controls
 

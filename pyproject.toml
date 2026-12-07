@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Wang-Group/hf-mol-crystallization-landscapes"
+Repository = "https://github.com/wangchengxmu/hf-mol-crystallization-landscapes"
 
 [tool.setuptools.packages.find]
 where = ["src"]

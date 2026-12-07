@@ -20,7 +20,7 @@ The fitted and direct optimizations allow different coordinates to relax. For BT
 
 ## Data
 
-Download the [solvent-DFT supplement](https://github.com/Wang-Group/hf-mol-crystallization-landscapes/releases/download/solvent-dft-v1/hf-mol-solvent-dft-v1.zip) and check its SHA-256 against [SHA256SUMS](SHA256SUMS). The archive separates geometries and atom-indexed coordinates (`observations/`), Gaussian input and output records (`gaussian/`), integration arrays (`integrations/`), and target energies and prediction tests (`results/`). For BTB and BBC, `sampling/` supplies the models and proposal data necessary to generate the samples again.
+Download the [solvent-DFT supplement](https://github.com/wangchengxmu/hf-mol-crystallization-landscapes/releases/download/solvent-dft-v1/hf-mol-solvent-dft-v1.zip) and check its SHA-256 against [SHA256SUMS](SHA256SUMS). The archive separates geometries and atom-indexed coordinates (`observations/`), Gaussian input and output records (`gaussian/`), integration arrays (`integrations/`), and target energies and prediction tests (`results/`). For BTB and BBC, `sampling/` supplies the models and proposal data necessary to generate the samples again.
 
 ## Run the calculations
 

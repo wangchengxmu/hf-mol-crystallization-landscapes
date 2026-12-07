@@ -11,7 +11,7 @@ How do linker conformation and reagent concentrations affect the formation of ha
 ## Data
 
 - [Experimental records and AIMNet2 trajectories](https://doi.org/10.5281/zenodo.21867906): synthesis conditions, PXRD, uptake measurements, and characterization.
-- [Solvent-DFT data and sampling instructions](calculations/solvent_dft/README.md): electronic energies and geometries for the neutral linkers in implicit DMF, fitted torsional models, and integration samples. The two computational methods are not interchangeable.
+- [Download the solvent-DFT supplement](https://github.com/wangchengxmu/hf-mol-crystallization-landscapes/releases/download/solvent-dft-v1/hf-mol-solvent-dft-v1.zip) · [Sampling instructions and checksums](calculations/solvent_dft/README.md). The ZIP contains electronic energies and geometries for the neutral linkers in implicit DMF, fitted torsional models, and integration samples. These data are separate from the AIMNet2 trajectories.
 
 ## Run the analyses
 

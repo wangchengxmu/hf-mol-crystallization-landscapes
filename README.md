@@ -5,7 +5,7 @@ How do linker conformation and reagent concentrations affect the formation of ha
 | Question | Inputs and analysis |
 | --- | --- |
 | Under which conditions is the target detected? | [Reaction records and diffraction labels](docs/data_dictionary.md), five-component classification models, and reconstruction of the active-learning sequence |
-| How readily can a neutral linker reach the target orientation? | [Solvent-DFT conformational analysis](calculations/solvent_dft/README.md): optimized structures, coupled torsional energy models, constrained target energies, and one-arm and simultaneous three-arm populations |
+| How readily can a neutral linker reach the target orientation? | [Solvent-DFT conformational analysis](calculations/solvent_dft/README.md): optimized structures, periodic torsional energy models, constrained target energies, and one-arm and simultaneous three-arm populations |
 | How do acid, base, linker, and node concentrations affect exchange? | [Uptake data and site-equivalent exchange equation](docs/data_dictionary.md#linker-exchange-table), speciation estimates, and linkage coordinates |
 
 ## Data
@@ -15,7 +15,7 @@ How do linker conformation and reagent concentrations affect the formation of ha
 
 ## Run the analyses
 
-Start from an unpacked source release or a fresh clone. Two independent commands use different numerical environments. Neither calls a remote service.
+Start from the [complete source ZIP](https://github.com/wangchengxmu/hf-mol-crystallization-landscapes/archive/refs/heads/main.zip) or a fresh clone. Two independent commands use different numerical environments. Neither calls a remote service.
 
 ### Solvent DFT
 
@@ -26,7 +26,7 @@ python -m pip install -r calculations/solvent_dft/requirements-sampling.txt
 python calculations/solvent_dft/reproduce.py hf-mol-solvent-dft-v2.zip --out dft-results --full --jobs 2
 ```
 
-This checks the Gaussian records, refits the selected surfaces, reoptimizes target costs, regenerates the samples for all four linkers and verifies both populations per seed. Use a new results directory. Omit `--full` only to use saved samples. [Methods, assumptions and result files](calculations/solvent_dft/README.md).
+This checks the Gaussian records, refits the selected surfaces, reoptimizes target costs, regenerates the samples for all four linkers and verifies both populations per seed. Use a new results directory. Omit `--full` only to use saved samples. For reference frequencies, tilt checks and event support, run `python calculations/solvent_dft/diagnostics.py hf-mol-solvent-dft-v2.zip --out dft-results/diagnostics`. [Methods, assumptions and result files](calculations/solvent_dft/README.md).
 
 ### Synthesis, uptake and reaction conditions
 

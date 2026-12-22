@@ -134,11 +134,29 @@ def plot_pxrd(axis: plt.Axes) -> dict[str, object]:
                 "delta_deg": observed - calculated,
             }
         )
+    # Keep the comparison interval distinct from the wider display interval.
+    # A maximum in a search window is not necessarily an assigned reflection.
+    band = (x >= 3.25) & (x <= 15.0)
+    observed_profile, predicted_profile = experiment[band], simulation[band]
+    subset = [m for m in matches if 3.25 <= m["calculated_2theta_deg"] <= 15.0]
+    if [m["reflection"] for m in subset] != ["(100)", "(110)", "(200)", "(210)", "(220)"]:
+        raise ValueError("Unexpected low-angle reflection assignments")
+    dx = np.array([m["delta_deg"] for m in subset])
     return {
         "display_range_deg": [3.0, 20.0],
-        "peak_position_rmse_deg": float(np.sqrt(np.mean(np.square(residuals)))),
-        "maximum_abs_peak_residual_deg": float(np.max(np.abs(residuals))),
-        "peak_matches": matches,
+        "comparison_range_deg": [3.25, 15.0],
+        "comparison_points": int(band.sum()),
+        "pearson_r": float(np.corrcoef(observed_profile, predicted_profile)[0, 1]),
+        "cosine_similarity": float(np.dot(observed_profile, predicted_profile)
+                                     / np.linalg.norm(observed_profile) / np.linalg.norm(predicted_profile)),
+        "peak_position_rmse_deg": float(np.sqrt(np.mean(dx**2))),
+        "maximum_abs_peak_residual_deg": float(np.max(np.abs(dx))),
+        "peak_matches": subset,
+        "display_window_diagnostic": {
+            "description": "All strong calculated reflections, including unassigned search-window maxima.",
+            "candidate_maxima": matches,
+            "rmse_deg": float(np.sqrt(np.mean(np.square(residuals)))),
+        },
         "normalization": "Experimental and calculated profiles normalized independently.",
         "zero_shift": "None.",
     }

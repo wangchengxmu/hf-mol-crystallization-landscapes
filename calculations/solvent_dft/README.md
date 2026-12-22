@@ -36,6 +36,18 @@ The program verifies [SHA256SUMS](SHA256SUMS) before extracting any kernels. Loc
 3. [target_band.py](target_band.py) recomputes eight per-seed intervals, effective sample sizes, convergence, 2° histograms and ±3° to ±7° sensitivity from the numerical arrays. See `integrals/` and the [per-seed reference](reference/analysis/final_population_summary.csv). For just this step, run `python target_band.py hf-mol-solvent-dft-v2.zip --out bands`.
 4. Full mode regenerates [BTC and NTB](btc_ntb.md) and the BTB/BBC scrambled Sobol sequences and model predictions. For BTB and BBC, the primary proposal has 1,024 bins per torsion; a second calculation uses 2,048 bins. Both grids use 65,536 samples for each of two seeds. All eight 16,384-point prefixes are also checked. The 819,200 fresh evaluations include 262,144 on the secondary grid. `fresh_integrals.csv` uses only the newly generated primary arrays. Reference predictions are not inputs to the draws.
 
+## Geometry and sampling diagnostics
+
+For per-job frequencies, predictions on the six independent structures, the BBC
+fitting example and effective sample sizes within each event, run
+`python diagnostics.py hf-mol-solvent-dft-v2.zip --out diagnostics` from the main
+source tree's calculations/solvent_dft directory. The two CSVs distinguish
+requested torsions (holdouts) from optimized torsions (references and example).
+The residual column uses degrees for NTB, log odds for BBC and squared-cosine
+units for BTC/BTB. An invalid squared cosine has no predicted angle or membership.
+The fraction beyond 30° RMS quantifies support using the stored nearest-distance
+metric for confirmed hits only; it does not measure prediction error.
+
 ## Model definitions
 
 Energies use an anchored periodic kernel averaged over cyclic arm permutations and global reflection. With scale ℓ, each grouped factor is exp[−2 Σ sin²(π Δ/360)/ℓ²]. The angle correction uses exp[−Σ sin²(π Δ/360)/ℓ²] on cyclically ordered features and their reflections. The rigid tilt follows rotations of the terminal O–C–O plane normal about the arm bonds. NTB uses (2φ, φ+ψ) modulo 360° for the selected learned corrections. For 79 BTC and 59 BBC rows the tilt regression uses the requested torsions rather than values extracted from rounded optimized coordinates. The refit verifies these against the input geometries before using the saved full-precision matrix.

@@ -14,6 +14,8 @@ not infer missing traces, replace repeats or reassign phases.
 | figure3 | Binned maps. Each populated tile averages over distinct observed acid/linker stock-fraction pairs. Empty tiles use a faded anchor estimate. Markers keep stock concentrations and residence times distinct within an ID; repeated coordinates may overlap. |
 | trials, figure4 | [Reaction-level coordinates, positive acid distributions and DMF sensitivity](trial_analysis.md). Use these rather than the pooled linkage tables. |
 | linkage | Legacy grouped calculations retained for comparison only. A pooled label must not be interpreted as a trial at the first member's concentrations. |
+| layer_geometry.csv | Cartesian checks for 54 terminal groups. The layer is XY in the finite drawing models. Terminal six-carbon aromatic planes and O–C–O planes are fitted separately; distances are measured to the nearest Hf. |
+| bbc_structure | The profile comparison uses 3.25–15.00° 2θ on the tabulated grid. It reports Pearson and cosine similarity and five assigned low-angle maxima. The 3–20° display also includes unassigned higher-angle search windows; the eight-window diagnostic is reported separately. |
 | aimnet2 | Summaries of precomputed AIMNet2 envelopes, separate from the solvent-DFT models. The optional historical renderer in scripts/canonical/make_figure1.py is not a DFT calculation. |
 
 ## Map interpretation

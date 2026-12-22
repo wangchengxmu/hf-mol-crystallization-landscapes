@@ -138,6 +138,14 @@ def main() -> None:
     cols = ["q05_M", "q95_M"]
     np.testing.assert_allclose(trials.set_index("system").sort_index()[cols],
                                plot.set_index("system").sort_index()[cols])
+    pxrd = json.loads((ROOT / "outputs/bbc_structure/bbc_structure_report.json").read_text(
+        encoding="utf-8"))["pxrd"]
+    np.testing.assert_allclose(
+        [pxrd["peak_position_rmse_deg"], pxrd["maximum_abs_peak_residual_deg"],
+         pxrd["pearson_r"], pxrd["cosine_similarity"]],
+        [.005477225575, .010, .7893890433, .8574435108], rtol=0., atol=1e-8)
+    if len(pxrd["peak_matches"]) != 5 or len(pxrd["display_window_diagnostic"]["candidate_maxima"]) != 8:
+        raise ValueError("Check comparison interval versus display range")
     print("Reaction-analysis regression checks passed within documented tolerances.")
 
 

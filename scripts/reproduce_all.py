@@ -18,6 +18,7 @@ COMMANDS = [
     [sys.executable, "scripts/trial_analysis.py"],
     [sys.executable, "scripts/canonical/make_figure4.py"],
     [sys.executable, "scripts/map_checks.py"],
+    [sys.executable, "scripts/check_layer_geometry.py"],
     [sys.executable, "scripts/make_bbc_structure.py"],
     [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
     [sys.executable, "scripts/verify_results.py"],

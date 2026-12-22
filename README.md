@@ -40,6 +40,15 @@ python scripts/reproduce_all.py
 
 Results are written under `outputs/`. Use [trial-level results](docs/trial_analysis.md) for linkage coordinates and acid distributions. [Scope and limitations](docs/reproducibility_scope.md) distinguishes supplied observations, intermediate inputs, fitted scores and sensitivity checks. Archived AIMNet2 scans are summarized separately; they are not the solvent-DFT results.
 
+### Hf–BBC finite monolayer
+
+Run `python scripts/bbc_debye.py` to compute a 3–20° powder pattern from
+the [CIF](data/structures/hf_bbc_structural_model.cif) alone, or add
+`--compare` to check it against the archived simulation and processed scan.
+The [independent implementation](docs/bbc_debye.md) reproduces the five
+assigned maxima on the 0.005° grid but not all intensity digits. The original
+profile is retained separately. No DFT download is needed.
+
 ## Interpret the results
 
 For NTB and BTB the binary diffraction label means that the MOL product was detected; it does not establish phase purity. For BBC the positive label includes mixtures with the target-lattice signature. None of the 201 BTC conditions was assigned to the target layer. The resulting synthesis maps describe observed outcomes, not thermodynamic equilibrium phase boundaries.

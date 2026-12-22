@@ -19,6 +19,7 @@ COMMANDS = [
     [sys.executable, "scripts/canonical/make_figure4.py"],
     [sys.executable, "scripts/map_checks.py"],
     [sys.executable, "scripts/check_layer_geometry.py"],
+    [sys.executable, "scripts/bbc_debye.py", "--compare"],
     [sys.executable, "scripts/make_bbc_structure.py"],
     [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
     [sys.executable, "scripts/verify_results.py"],
@@ -33,7 +34,7 @@ def main() -> None:
     for command in COMMANDS:
         print(f"\n$ {' '.join(command)}", flush=True)
         subprocess.run(command, cwd=ROOT, check=True, env=environment)
-    print("\nReaction, exchange and archived profile checks passed. Run calculations/solvent_dft/reproduce.py separately for solvent DFT.")
+    print("\nReaction, exchange, CIF and archived profile checks passed. Run calculations/solvent_dft/reproduce.py separately for solvent DFT.")
 
 
 if __name__ == "__main__":

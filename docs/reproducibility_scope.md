@@ -48,10 +48,13 @@ not infer missing traces, replace repeats or reassign phases.
 ## Starting data and boundaries
 
 The raw experimental deposit is separate. The analysis starts with the
-supplied stock tables, diffraction outcomes, uptake ratios, calculated
-finite-sheet profile and processed diffraction trace. It does not re-integrate
-NMR spectra, regenerate the Debye simulation or independently assign PXRD
-patterns. The profile comparison is not a unique structural refinement.
+supplied stock tables, diffraction outcomes, uptake ratios, structural model
+and processed diffraction trace. The [finite-sheet calculation](bbc_debye.md)
+starts from the CIF. Its regression check compares the new pattern to a
+separate archived simulation; bbc_structure retains the archived profile for
+the historical comparison. The analysis does not re-integrate NMR spectra
+or independently assign PXRD patterns. Agreement does not uniquely establish
+the layer structure.
 Archived AIMNet2 trajectories are not recomputed. These scripts generate
 numerical analyses and diagnostic plots, not a pixel-for-pixel typeset layout.
 The fitted torsion integrals are conditional on the selected energy and angle

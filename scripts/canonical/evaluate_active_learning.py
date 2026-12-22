@@ -1,6 +1,6 @@
 """Evaluate how quickly the active-learning studies stabilize a phase map.
 
-Two quantities are deliberately separated:
+Three quantities are reported separately:
 
 1. Fixed-initial discrimination
    The complete initial design is the fixed evaluation domain.  Within each
@@ -12,7 +12,7 @@ Two quantities are deliberately separated:
 
 2. Retrospective phase-map convergence
    A cumulative-cycle model is compared with a final-data reference model on
-   the exact fixed atlas grid used by Figure 3. Agreement is the
+   a fixed grid of anchor compositions. Agreement is the
    support-weighted balanced agreement of the positive and negative map
    regions. The final stage is 100% by definition, so this measures
    stabilization relative to the completed empirical map, not absolute
@@ -28,6 +28,7 @@ Two quantities are deliberately separated:
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -286,8 +287,8 @@ def stratified_group_bootstrap(
         .mean()
     )
     grouped["group_class"] = (grouped["binary_target"] >= 0.5).astype(int)
-    selected_rows: list[pd.DataFrame] = []
-    selected_weights: list[np.ndarray] = []
+    by_id = frame.groupby("formulation_group_id", sort=False).indices
+    selected_rows, selected_weights = [], []
     for class_value in (0, 1):
         choices = grouped.loc[
             grouped["group_class"].eq(class_value), "formulation_group_id"
@@ -295,20 +296,12 @@ def stratified_group_bootstrap(
         if len(choices) == 0:
             raise RuntimeError("Bootstrap class has no formulation groups")
         sampled = rng.choice(choices, size=len(choices), replace=True)
-        for occurrence, group_id in enumerate(sampled):
-            rows = frame.loc[
-                frame["formulation_group_id"].eq(group_id)
-            ].copy()
-            rows["bootstrap_group"] = (
-                f"{group_id}__{class_value}_{occurrence}"
-            )
-            selected_rows.append(rows)
-            selected_weights.append(
-                np.full(len(rows), 1.0 / len(rows), dtype=float)
-            )
-    boot = pd.concat(selected_rows, ignore_index=True)
-    weights = np.concatenate(selected_weights)
-    return boot, weights
+        for group_id in sampled:
+            indices = by_id[group_id]
+            selected_rows.extend(indices)
+            selected_weights.extend([1.0 / len(indices)] * len(indices))
+    # Repeated groups must remain in the bootstrap with their draw multiplicity.
+    return frame.iloc[selected_rows].reset_index(drop=True), np.array(selected_weights)
 
 
 def choose_reference_parameters(
@@ -599,6 +592,18 @@ def summarize(
     )
 
 
+def run_system(pair):
+    system_index, system = pair
+    frame = atlas.load_system(system).reset_index(drop=True)
+    if len(frame) != STAGES[system][-1]:
+        raise RuntimeError(f"{system}: unexpected number of records")
+    accuracy = fixed_initial_accuracy(frame, system, system_index)
+    print(f"{system}: fixed-initial splits complete", flush=True)
+    completeness, info = map_completeness(frame, system, system_index)
+    print(f"{system}: bootstrap complete", flush=True)
+    return system, accuracy, completeness, info
+
+
 def main() -> None:
     accuracy_tables = []
     completeness_tables = []
@@ -620,7 +625,7 @@ def main() -> None:
         "retrospective_map_convergence_definition": (
             "Support-weighted balanced agreement between the cumulative-cycle "
             "classification and the final-data reference classification on "
-            "the Figure 3 atlas grid. Final is 100% by definition; this "
+            "the fixed anchor grid. Final is 100% by definition; this "
             "measures convergence to the completed empirical map rather than "
             "absolute accuracy."
         ),
@@ -630,19 +635,11 @@ def main() -> None:
         ),
         "systems": {},
     }
-    for system_index, system in enumerate(SYSTEMS):
-        frame = atlas.load_system(system).reset_index(drop=True)
-        if len(frame) != STAGES[system][-1]:
-            raise RuntimeError(
-                f"{system}: expected {STAGES[system][-1]} rows, found {len(frame)}"
-            )
-        accuracy = fixed_initial_accuracy(frame, system, system_index)
-        completeness, system_metadata = map_completeness(
-            frame, system, system_index
-        )
-        accuracy_tables.append(accuracy)
-        completeness_tables.append(completeness)
-        metadata["systems"][system] = system_metadata
+    with ProcessPoolExecutor(max_workers=3) as workers:
+        for system, accuracy, completeness, info in workers.map(run_system, enumerate(SYSTEMS)):
+            accuracy_tables.append(accuracy)
+            completeness_tables.append(completeness)
+            metadata["systems"][system] = info
 
     accuracy_all = pd.concat(accuracy_tables, ignore_index=True)
     completeness_all = pd.concat(completeness_tables, ignore_index=True)

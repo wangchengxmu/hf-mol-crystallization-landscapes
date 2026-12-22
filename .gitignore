@@ -17,3 +17,7 @@ data/raw/*
 *.pkl
 *.joblib
 *.ipynb_checkpoints/
+
+hf-mol-solvent-dft-v*.zip
+dft-results/
+calculations/solvent_dft/results/

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hf-mol-crystallization-landscapes"
-version = "0.2.0"
+version = "0.4.0"
 description = "Reproducible analysis of linker flexibility in automated Hf-MOL assembly"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

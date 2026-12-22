@@ -84,12 +84,9 @@ def main() -> None:
     compare_exchange()
     compare_csv(
         ROOT / "outputs" / "figure3_atlas" / "five_component_model_summary.csv",
-        ROOT / "data" / "reference" / "five_component_model_summary.csv",
+        ROOT / "tests" / "map_reference_pinned.csv",
         ["system"],
-        # Probability calibration and threshold ties can shift slightly with
-        # otherwise equivalent libsvm builds. The public metrics are reported
-        # to substantially lower precision than this tolerance.
-        atol=5.0e-3,
+        atol=1e-8,
     )
     compare_csv(
         ROOT
@@ -120,7 +117,28 @@ def main() -> None:
         ["system", "scenario"],
         atol=1.0e-9,
     )
-    print("All publication regression targets reproduced.")
+    compare_csv(ROOT / "outputs/figure3_atlas/common_support_phase_fraction_sensitivity.csv",
+                ROOT / "data/reference/common_support_phase_fraction_sensitivity.csv",
+                ["system", "minimum_common_support_threshold"])
+    atlas = ROOT / "outputs/figure3_atlas"
+    folds = pd.read_csv(atlas / "fold_assignments.csv")
+    if len(folds) != 430 * 4 * 3 or folds.heldout_score.isna().any():
+        raise ValueError("Missing held-out predictions")
+    if folds.groupby(["system", "analysis", "repeat", "recipe_group"]).fold.nunique().max() != 1:
+        raise ValueError("A validation group crossed folds")
+    pivot = folds.pivot(index=["sample_id", "repeat"], columns="analysis", values="fold")
+    if not pivot.as_recorded.equals(pivot.acid_linker_only):
+        raise ValueError("Two-variable comparison changed the split")
+    cutoffs = pd.read_csv(atlas / "map_cutoffs.csv")
+    primary = cutoffs.query("analysis == 'as_recorded' and cutoff == 0.5")
+    np.testing.assert_allclose(primary.set_index("system").loc[["NTB","BTB","BBC"], "median_fraction"],
+                               [.92696, .68296, .03293], atol=1e-9)
+    trials = pd.read_csv(ROOT / "outputs/trials/positive_formic_acid_windows.csv")
+    plot = pd.read_csv(ROOT / "outputs/figure4/positive_formic_acid_windows.csv")
+    cols = ["q05_M", "q95_M"]
+    np.testing.assert_allclose(trials.set_index("system").sort_index()[cols],
+                               plot.set_index("system").sort_index()[cols])
+    print("Reaction-analysis regression checks passed within documented tolerances.")
 
 
 if __name__ == "__main__":

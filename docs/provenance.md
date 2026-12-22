@@ -2,15 +2,16 @@
 
 The processed tables are frozen publication inputs derived from the source
 experimental and computational records. Public sample identifiers are stable
-within this release. Raw archives include a crosswalk from publication
-identifiers to the deposited source records.
+within this release. Labels and stock definitions are supplied inputs, not independently
+verified measurements. Some trace files recur across identifiers. A repeated
+trace is not independent diffraction evidence. Preserve sample IDs in any
+reanalysis and review original acquisition records before changing labels.
 
 ## Curation decisions represented in this release
 
 - NTB and BTB use MOL-product detection by PXRD as the modeled endpoint. The
   historical Anderson-Darling Index greater than 1 remains documented as the
-  operational screening criterion; the positive records correspond to MOL
-  products but do not constitute phase-purity assignments.
+  operational screening criterion; positive records reflect the supplied labels but do not constitute phase-purity assignments.
 - BBC PXRD outcomes are classified by a common four-category definition, with
   target-lattice presence used as the binary modeled endpoint.
 - The BBC acquisition sequence contains 92 initial reactions followed by
@@ -20,7 +21,7 @@ identifiers to the deposited source records.
   1.4628 for the monotonic low-loading BBC regime. The all-six-point BBC fit is
   retained as a sensitivity result rather than used for the reference linkage
   coordinates. No fitted coefficient is divided by three after fitting.
-- AIMNet2 multistart torsional envelopes give a BBC target-angle penalty of
+- The separate historical AIMNet2 multistart torsional envelopes give a BBC target-angle penalty of
   1.7063464732 kcal mol-1.
 - The Hf-BBC Debye comparison applies no fitted zero shift and is reported as
   structural support rather than a unique refinement.

@@ -120,7 +120,8 @@ class PublicationDataTests(unittest.TestCase):
             self.assertAlmostEqual(
                 fit.accessible_fraction,
                 expected_f,
-                delta=1.0e-9,
+                # Fit termination varies by a few parts in 1e9 across supported builds.
+                delta=5.0e-9,
             )
             self.assertAlmostEqual(
                 fit.site_exchange_coefficient,

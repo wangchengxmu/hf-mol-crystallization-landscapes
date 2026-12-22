@@ -1,110 +1,188 @@
-"""Search final solvent-DFT fitted surfaces at the common plane angle.
+"""Recompute the free-linker cost for arm 0 at 51.4 degrees from a data ZIP.
 
-Read-only against existing calculations/models. A fitted-surface minimum is
-kept separate from a directly optimized DFT target, and never called global.
-All torsions on all three arms are variables; no CO2H torsion is zeroed.
+Default: optimize the released surfaces from each stored starting point.
+--evaluate-only: recompute energies and angles at archived solutions only.
+Neither mode submits Gaussian calculations or certifies global minima.
 """
+import argparse
+import csv
+import io
+import json
 from pathlib import Path
-import sys, json, hashlib, argparse, time, os
+import re
+import sys
+from zipfile import ZipFile
+
 import numpy as np
 from scipy.optimize import minimize
-from scipy.stats import qmc
 from threadpoolctl import threadpool_limits
 
-HERE = Path(__file__).resolve().parent
-CALC = Path(os.environ.get('HF_MOL_CALC_ROOT') or HERE.parents[2] / 'reanalysis/ikkem_dft_conformers_20261110')
-sys.path.insert(0, str(CALC))
-import closed_loop_models_v4_20261127 as models
-import coupled_target_minimizer_20261121 as cm
-from harmonic_linker_physical_map_20261123 import HarmonicLinkerPhysicalMap
-from equivariant_angle_residual_20261120 import predict as residual_predict
-from ntb_ring_candidate_v1_20261126 import ring_map
-from angular_orientation_residual_v1_20261129 import predict as orientation_predict
-import diagnose_btc_target_minimum_20261123 as btc_base
-from diagnose_joint_current_population_20261123 import forecast as angle_forecast
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from target_search import Surface
 
-JOINT = 'refit_r47_complete_recheck_20261129_user01'
-BTC = 'btc137_refit_b19_20261125_0400'
-ANGLE = 'ntb_orientation_fix_tuned_20261129/NTB460_candidate.json'
+TARGET = 51.4
+TARGET_COS2 = np.cos(np.deg2rad(TARGET)) ** 2
+LINKERS = ("BTC", "NTB", "BTB", "BBC")
+HARTREE_TO_KCAL = 627.5094740631
 
-def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def write(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-def load(name):
-    p=CALC/name
-    return models.load_snapshot(p,sha(p/'snapshot_manifest.json'))
 
-def functions(ctx,l):
-    entry=ctx['energy'][l];family=entry['selected_family'];em=entry['models'][family]
-    ef=lambda q:np.asarray(models.predict_energy(em,np.asarray(q,float)),float)
-    if l=='BTC':
-        fs,adapter=btc_base._model_functions(ctx)
-        af=fs['raw_cos2']
-    else:
-        ae=ctx['angles'][l];physical=HarmonicLinkerPhysicalMap(ae['physical'])
-        if l=='NTB':
-            candidate=json.loads((CALC/ANGLE).read_text(encoding='utf8'))
-            af=lambda q:orientation_predict(candidate,ring_map(np.asarray(q,float)),
-                         physical.predict_cos2(np.asarray(q,float)),return_raw=True)['raw_cos2']
-        else:
-            af=lambda q:angle_forecast(ae,np.asarray(q,float),
-                          physical.predict_cos2(np.asarray(q,float)))
-    return ef,af,family
+def check_close(label, computed, expected, atol):
+    if not np.allclose(computed, expected, rtol=0, atol=atol):
+        raise ValueError(f"{label}: expected {expected}, got {computed} (tolerance {atol})")
 
-def run_linker(ctx,l,out):
-    start=time.time(); ef,af,family=functions(ctx,l)
-    rows=[r for r in ctx['rows'] if r['linker']==l]
-    d=models.DIMS[l]; chosen=[]; seen=set()
-    def add(q):
-        q=(np.asarray(q,float)+180)%360-180;key=tuple(np.round(q.ravel(),6))
-        if key not in seen:seen.add(key);chosen.append(q)
-    for r in sorted(rows,key=lambda r:r['energy_kcal_mol'])[:6]:add(r['q'])
-    for r in sorted(rows,key=lambda r:abs(r.get('plane_deg',90)-51.4))[:6]:add(r['q'])
-    # Include all exact-plane DFT target starts when available; these have not
-    # necessarily entered the all-arm fitting data.
-    if l=='BTC':
-        for q in btc_base._archived_target_starts()[0]:add(q)
-    else:
-        p=CALC/'joint342_target_minimum_diagnostic_20261125_0740/evaluation.json'
-        if l in ['BTB','BBC']:
-            old=json.loads(p.read_text(encoding='utf8'))['results'][l]
-            for record in old['by_seed'].values():
-                best=record['families'][family].get('best')
-                if best:add(best['q'])
-    for seed in [20261129,20261130]:
-        for q in qmc.Sobol(3*d,scramble=True,seed=seed).random_base2(2).reshape(-1,3,d)*360-180:add(q)
-    starts=np.asarray(chosen)
-    # Directly evaluate API consistency at the observed references.
-    assert np.isfinite(ef(starts)).all() and np.isfinite(af(starts)).all()
-    write(out/f'{l}_progress.json',{'stage':'searching','starts':len(starts),'family':family})
-    result=cm.minimize_target(ef,af,starts,target_deg=51.4,arm=0,maxiter=200,tolerance_cos2=1e-6)
-    free=[]
-    for q in starts[:6]:
-        opt=minimize(lambda x:float(ef(x.reshape(1,3,d))[0]),q.ravel(),method='L-BFGS-B',
-                     bounds=[(-180,180)]*(3*d),options={'maxiter':200,'ftol':1e-11})
-        if opt.success:free.append({'energy':float(opt.fun),'q':opt.x.reshape(3,d).tolist()})
-    baseline=min([r['energy_kcal_mol'] for r in rows]+[x['energy'] for x in free])
-    best=result['best']
-    payload={'linker':l,'snapshot':ctx['root'].name,'snapshot_sha256':sha(ctx['root']/'snapshot_manifest.json'),
-             'selected_family':family,'training_observations':len(rows),'target_deg':51.4,
-             'target_arm_zero_based':0,'starts':starts.tolist(),'search':result,
-             'unconstrained_searches':free,'fitted_reference_minimum':baseline,
-             'best_target_cost_relative_to_fitted_minimum':None if best is None else best['energy']-baseline,
-             'lowest_observed_DFT_reference':min(r['energy_kcal_mol'] for r in rows),
-             'all_coordinates_variable':True,'carboxylate_angles_fixed_zero':False,
-             'interpretation':'Lowest feasible fitted-surface result found; not direct DFT energy or a certified global minimum.',
-             'seconds':time.time()-start}
-    if l=='NTB':payload['angle_model_sha256']=sha(CALC/ANGLE)
-    write(out/f'{l}_target.json',payload)
-    print(json.dumps({k:payload[k] for k in ['linker','selected_family','training_observations',
-                      'best_target_cost_relative_to_fitted_minimum','seconds']}),flush=True)
+
+def direct_cost(z, linker):
+    """Subtract the lowest optimized reference from the best constrained SCF."""
+    def lowest(prefix, suffix, expected):
+        files = [n for n in z.namelist() if n.startswith(prefix) and n.endswith(suffix)]
+        if len(files) != expected:
+            raise ValueError(f"{linker}: expected {expected} logs, found {len(files)}")
+        values = {}
+        for name in files:
+            log = z.read(name)
+            if b"Normal termination" not in log or b"Optimization completed" not in log:
+                raise ValueError(f"{name}: incomplete optimization")
+            values[name] = float(re.findall(rb"SCF Done:.*?=\s*(-?\d+\.\d+)", log)[-1])
+        return min(values.values())
+
+    free = lowest("gaussian/fit/" + linker.lower() + "_", "optfreq/gaussian.log", 2)
+    target = lowest("gaussian/direct_target/" + linker.lower() + "_", "/gaussian.log", 8)
+    return (target - free) * HARTREE_TO_KCAL
+
+
+def evaluate_saved(model, data):
+    """Check every saved constrained and free solution, not only the winner."""
+    targets, free = data["search"]["records"], data["unconstrained_searches"]
+    q = np.asarray([t["q"] for t in targets + free])
+    e = model.energy(q)
+    raw = model.raw_cos2(q[:len(targets)])
+    check_close("saved solution energies", e, [t["energy"] for t in targets + free], 1e-8)
+    check_close("saved solution cos²", raw, [t["raw_cos2"] for t in targets], 1e-9)
+    check_close("target angle (cos²)", raw[:, 0], TARGET_COS2, 1e-6)
+    if not np.all((raw >= 0) & (raw <= 1)):
+        raise ValueError("Unresolved terminal tilt in saved target solutions")
+    baseline = min(np.min(e[len(targets):]), min(model.em["y"]))
+    check_close("reference minimum", baseline, data["fitted_reference_minimum"], 1e-8)
+    return float(np.min(e[:len(targets)]) - baseline)
+
+
+def optimize(model, starts):
+    """Independent replay with vectorized central differences in degrees."""
+    dim = model.dim
+    bounds = [(-180, 180)] * (3 * dim)
+    n = len(bounds)
+    step = 1e-4
+    offsets = step * np.concatenate((np.eye(n), -np.eye(n)))
+
+    def gradient(f, flat):
+        result = f((flat + offsets).reshape(2 * n, 3, dim))
+        return (result[:n] - result[n:]) / (2 * step)
+
+    def energy(flat):
+        return model.energy(flat.reshape(1, 3, dim))[0]
+
+    def constraint(flat):
+        return model.raw_cos2(flat.reshape(1, 3, dim))[0, 0] - TARGET_COS2
+
+    def run(initial, constrained):
+        kwargs = dict(method="L-BFGS-B", options={"ftol": 1e-11, "maxiter": 200})
+        if constrained:
+            kwargs = dict(method="SLSQP", options={"ftol": 1e-8, "maxiter": 200},
+                          constraints={"type": "eq", "fun": constraint,
+                                       "jac": lambda x: gradient(model.raw_cos2, x)[:, 0]})
+        opt = minimize(energy, initial.ravel(), bounds=bounds,
+                       jac=lambda x: gradient(model.energy, x), **kwargs)
+        q = opt.x.reshape(3, dim)
+        raw = model.raw_cos2(q[None])[0]
+        feasible = bool(opt.success and np.isfinite(opt.fun))
+        if constrained:
+            feasible &= bool(abs(raw[0] - TARGET_COS2) <= 1e-6 and np.all((raw >= 0) & (raw <= 1)))
+        return dict(q=q.tolist(), energy=float(opt.fun), raw_cos2=raw.tolist(),
+                    message=str(opt.message), feasible=feasible, success=bool(opt.success))
+
+    free = [run(q, False) for q in starts[:6]]
+    successful = [r["energy"] for r in free if r["feasible"]]
+    if not successful:
+        raise ValueError("No successful unconstrained optimization")
+    baseline = min(min(model.em["y"]), min(successful))
+    records = []
+    for i, initial in enumerate(starts):
+        offset = 0.5 + 0.1 * (i % 3)
+        trials = [run((initial + delta + 180) % 360 - 180, True)
+                  for delta in (0, offset, -offset)]
+        best = min(trials, key=lambda r: (not r["feasible"], r["energy"]))
+        records.append(dict(best, index=i, attempts=trials))
+    feasible = [r for r in records if r["feasible"]]
+    if not feasible:
+        raise ValueError("No feasible constrained optimization")
+    best = min(feasible, key=lambda r: r["energy"])
+    return dict(search=dict(n_starts=len(starts), n_feasible=len(feasible),
+                            n_optimizer_calls=3 * len(starts), records=records, best=best),
+                unconstrained_searches=free, fitted_reference_minimum=baseline,
+                best_target_cost_relative_to_fitted_minimum=best["energy"] - baseline)
+
+
+def run_linker(z, linker, ref, evaluate_only):
+    model = Surface(linker, z)
+    data = json.loads(z.read(f"results/target_search/{linker}.json"))
+    if data["target_deg"] != TARGET or data["target_arm_zero_based"] != 0:
+        raise ValueError(f"{linker}: unexpected angle or target arm")
+    if len(data["starts"]) != int(ref["fitted_starts"]) or len(data["search"]["records"]) != len(data["starts"]):
+        raise ValueError(f"{linker}: inconsistent number of starts")
+    # Use only initial torsions for the replay, never saved optima as warm starts.
+    result = {} if evaluate_only else optimize(model, np.asarray(data["starts"]))
+    archived = evaluate_saved(model, data)
+    direct = direct_cost(z, linker)
+    reference = float(ref["fitted_target_cost_kcal_mol"])
+    check_close("saved optimum", archived, reference, 1e-8)
+    check_close("archived target cost", data["best_target_cost_relative_to_fitted_minimum"], reference, 1e-8)
+    check_close("direct DFT cost", direct, float(ref["direct_DFT_target_cost_kcal_mol"]), 1e-8)
+    if evaluate_only:
+        result.update(search={"n_feasible": len(data["search"]["records"])},
+                      best_target_cost_relative_to_fitted_minimum=archived)
+    fitted = result["best_target_cost_relative_to_fitted_minimum"]
+    check_close("fitted target cost", fitted, reference, 5e-5)
+    if result["search"]["n_feasible"] != int(ref["fitted_feasible"]):
+        raise ValueError(f"{linker}: changed number of feasible parent starts")
+    summary = dict(linker=linker, fitted_target_cost_kcal_mol=fitted,
+                   direct_DFT_target_cost_kcal_mol=direct, fitted_starts=len(data["starts"]),
+                   fitted_feasible=result["search"]["n_feasible"])
+    result.update(linker=linker, starts=data["starts"], selected_family=model.family,
+                  archived_cost_recomputed_kcal_mol=archived, direct_cost_kcal_mol=direct,
+                  target_deg=TARGET, target_arm_zero_based=0, global_minimum_certified=False,
+                  optimization_rerun=not evaluate_only)
+    return result, summary
+
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--linker',action='append');p.add_argument('--out',default='target_search');a=p.parse_args()
-    out=HERE/a.out;out.mkdir(exist_ok=True)
-    j=load(JOINT);b=load(BTC)
-    with threadpool_limits(1):
-        for l in a.linker or ['BTC','NTB','BTB','BBC']:
-            assert not (out/f'{l}_target.json').exists(),'Do not duplicate completed searches'
-            run_linker(b if l=='BTC' else j,l,out)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("supplement", type=Path, help="Unextracted solvent-DFT ZIP")
+    parser.add_argument("--linker", choices=LINKERS, action="append", help="Repeat to select several")
+    parser.add_argument("--out", type=Path, help="New output directory; omit for a text summary only")
+    parser.add_argument("--evaluate-only", action="store_true", help="Replay saved solutions without optimizing")
+    args = parser.parse_args()
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=False)
+    rows = {}
+    with ZipFile(args.supplement) as z, threadpool_limits(1):
+        table = csv.DictReader(io.StringIO(z.read("results/target_costs.csv").decode("utf-8-sig")))
+        refs = {row["linker"]: row for row in table}
+        for linker in dict.fromkeys(args.linker or LINKERS):
+            result, rows[linker] = run_linker(z, linker, refs[linker], args.evaluate_only)
+            if args.out:
+                (args.out / f"{linker}_target.json").write_text(
+                    json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+            print(json.dumps(rows[linker], allow_nan=False), flush=True)
+    if args.out:
+        report = dict(status="PASS", optimization_rerun=not args.evaluate_only, results=rows)
+        (args.out / "summary.json").write_text(
+            json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        with (args.out / "target_costs.csv").open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=next(iter(rows.values())).keys())
+            writer.writeheader()
+            writer.writerows(rows.values())
+    print("PASS:", "saved solutions checked" if args.evaluate_only else "fitted minima reoptimized")
 
-if __name__=='__main__':main()
+
+if __name__ == "__main__":
+    main()

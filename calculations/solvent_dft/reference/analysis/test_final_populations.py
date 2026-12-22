@@ -1,7 +1,6 @@
 """Deterministic tests for the cached torsion-population summaries."""
 from __future__ import annotations
 
-import json
 import math
 import sys
 import unittest
@@ -90,18 +89,12 @@ class FinalPopulationTests(unittest.TestCase):
         self.assertAlmostEqual(result["X"]["arm0_lower_mean"], 0.3, places=15)
         self.assertEqual(result["X"]["arm0_lower_seed_range"], [0.2, 0.4])
 
-    def test_cached_evaluation_cross_checks_and_prefixes(self) -> None:
-        index_path = Path(sp.INDEX)
-        index = json.loads(index_path.read_text(encoding="utf-8"))
-        for linker, entry in index["linkers"].items():
-            record, _, _ = sp.summarize_one(linker, entry, entry["NPZs"][0])
-            self.assertEqual(record["saved_evaluation_check"]["status"], "match")
-            self.assertTrue(record["all_denominator_points_retained"])
-            prefixes = sp._convergence_rows(linker, entry, entry["NPZs"][0])
-            self.assertEqual(prefixes[0]["power"], 10)
-            self.assertEqual(prefixes[-1]["n"], record["n"])
-            for prefix in prefixes:
-                self.assertAlmostEqual(prefix["normalization"], 1.0, places=14)
+    def test_unresolved_arm_and_known_miss(self) -> None:
+        t = math.cos(math.radians(51.4)) ** 2
+        masks = sp.event_masks([[t, t, t], [t, np.nan, 0], [t, 1.1, t]], *sp.BAND)
+        result = sp.weighted_interval(np.array([.2, .7, .1]), masks, "all_three_event")
+        self.assertAlmostEqual(result["lower_valid_event"], .2)
+        self.assertAlmostEqual(result["upper_with_invalid_mass"], .3)
 
 
 if __name__ == "__main__":

@@ -1,32 +1,56 @@
-# Reproducibility scope
+# Numerical scope
 
-## Exactly reproduced numerical results
+Run `python scripts/reproduce_all.py` from the repository root in the pinned
+environment. It evaluates the distributed numerical tables, not laboratory
+instruments. The [solvent calculation](../calculations/solvent_dft/README.md)
+is a separate workflow. All laboratory labels are inputs. The code does
+not infer missing traces, replace repeats or reassign phases.
 
-The regression suite checks the following publication values:
+| Output under outputs/ | Calculation |
+| --- | --- |
+| exchange | Fit the 21 site-equivalent ratios and the BBC low-loading subset. |
+| figure3_atlas | Tune a radial-basis SVC within each training split. Export outer assignments, predictions, selected parameters, grouped ROC curves and sensitivity to grouping and cutoff. |
+| active_learning | Retrospective recovery over 27 cumulative stages. The fixed-initial scores use 10 repeats; the agreement bands use 40 group bootstraps. The fixed anchor grid is a numerical comparison grid, not the binned display. |
+| figure3 | Binned maps. Each populated tile averages over distinct observed acid/linker stock-fraction pairs. Empty tiles use a faded anchor estimate. Markers keep stock concentrations and residence times distinct within an ID; repeated coordinates may overlap. |
+| trials, figure4 | [Reaction-level coordinates, positive acid distributions and DMF sensitivity](trial_analysis.md). Use these rather than the pooled linkage tables. |
+| linkage | Legacy grouped calculations retained for comparison only. A pooled label must not be interpreted as a trial at the first member's concentrations. |
+| aimnet2 | Summaries of precomputed AIMNet2 envelopes, separate from the solvent-DFT models. The optional historical renderer in scripts/canonical/make_figure1.py is not a DFT calculation. |
 
-- grouped held-out ROC-AUC and balanced accuracy for NTB, BTB, and BBC;
-- fixed-cutoff common-domain positive fractions of 0.92696, 0.68296, and
-  0.03293;
-- cumulative active-learning map-reconstruction summaries;
-- site-equivalent Dai exchange fits for NTB, BTB, BTC, and both reported BBC
-  fit domains;
-- AIMNet2 torsional-profile summaries and target-angle energies; and
-- solution-speciation and linkage-coordinate domain summaries.
+## Map interpretation
 
-## What the workflow does not establish
+- The common-domain reference has 50,000 points. At a score cutoff of 0.5
+  the medians of the 20 model fractions are 0.92696, 0.68296 and 0.03293
+  (NTB, BTB and BBC). These are not thermodynamic phase volumes.
+- An AUC is computed from the averaged held-out scores. The retrospectively
+  selected threshold optimizes balanced accuracy on those same labels.
+  Use validation_sensitivity.csv for the fixed 0.5 rule. Threshold optima
+  can shift when nearly tied scores are recomputed on another build.
+  The pinned build gives BTB AUC 0.86359427, threshold 0.40752853 and
+  balanced accuracy 0.79213483. The archived table in data/reference has
+  0.86356340, 0.41113769 and 0.79207310, respectively. Both give the same
+  map fraction at 0.5. Regression tests compare the regenerated metrics
+  with tests/map_reference_pinned.csv at 1e-8 absolute tolerance rather
+  than treating a change in cutoff as a rounding error.
+- map_cutoffs.csv uses the same reference points for recorded groups and
+  the connected components formed by linking identical group IDs and any
+  stock vectors differing by at most 0.0001 in every component. This second
+  grouping is a sensitivity analysis, not an asserted dosing precision.
+  fold_assignments.csv identifies every held-out row and score. The two-input
+  comparison uses log acid and linker stock fractions with exactly the same
+  outer splits as the recorded five-component comparison. It is a matched
+  reanalysis, not a reconstruction of a separate historical ROC graphic.
+- Retrospective agreement with the completed-data classifier is 100% at the
+  last step by construction. These calculations do not replay the original
+  hardware decisions, candidate rankings or a randomized comparison.
 
-- The campaign-specific classifier scores are not one universal probability
-  of forming any MOL.
-- The common-domain fractions are not thermodynamic phase volumes.
-- Retrospective active-learning reconstruction is not a controlled comparison
-  with random or space-filling sampling efficiency.
-- The ideal-solution linkage coordinates are conditional descriptors, not
-  measured reaction free energies.
-- The BBC low-loading coefficient is an apparent conditional descriptor. Its
-  nonmonotonic high-loading response is not described by the two-parameter
-  exchange model.
-- The finite-sheet Debye comparison is not a unique structural refinement.
+## Starting data and boundaries
 
-The [solvent-DFT integration workflow](../calculations/solvent_dft/README.md)
-distinguishes numerical reproducibility of the integrals from the physical
-accuracy of the fitted torsional surfaces.
+The raw experimental deposit is separate. The analysis starts with the
+supplied stock tables, diffraction outcomes, uptake ratios, calculated
+finite-sheet profile and processed diffraction trace. It does not re-integrate
+NMR spectra, regenerate the Debye simulation or independently assign PXRD
+patterns. The profile comparison is not a unique structural refinement.
+Archived AIMNet2 trajectories are not recomputed. These scripts generate
+numerical analyses and diagnostic plots, not a pixel-for-pixel typeset layout.
+The fitted torsion integrals are conditional on the selected energy and angle
+models. No Gaussian job is launched by the reproduction commands.

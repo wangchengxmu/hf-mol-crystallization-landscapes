@@ -5,17 +5,32 @@ How do linker conformation and reagent concentrations affect the formation of ha
 | Question | Inputs and analysis |
 | --- | --- |
 | Under which conditions is the target detected? | [Reaction records and diffraction labels](docs/data_dictionary.md), five-component classification models, and reconstruction of the active-learning sequence |
-| How readily can a neutral linker reach the target orientation? | [Solvent-DFT conformational analysis](calculations/solvent_dft/README.md): optimized structures, coupled torsional energy models, constrained target energies, and one-arm populations |
+| How readily can a neutral linker reach the target orientation? | [Solvent-DFT conformational analysis](calculations/solvent_dft/README.md): optimized structures, coupled torsional energy models, constrained target energies, and one-arm and simultaneous three-arm populations |
 | How do acid, base, linker, and node concentrations affect exchange? | [Uptake data and site-equivalent exchange equation](docs/data_dictionary.md#linker-exchange-table), speciation estimates, and linkage coordinates |
 
 ## Data
 
 - [Experimental records and AIMNet2 trajectories](https://doi.org/10.5281/zenodo.21867906): synthesis conditions, PXRD, uptake measurements, and characterization.
-- [Download the solvent-DFT supplement](https://github.com/wangchengxmu/hf-mol-crystallization-landscapes/releases/download/solvent-dft-v1/hf-mol-solvent-dft-v1.zip) · [Sampling instructions and checksums](calculations/solvent_dft/README.md). The ZIP contains electronic energies and geometries for the neutral linkers in implicit DMF, fitted torsional models, and integration samples. These data are separate from the AIMNet2 trajectories.
+- [Download the solvent-DFT supplement](https://github.com/wangchengxmu/hf-mol-crystallization-landscapes/releases/download/solvent-dft-v2/hf-mol-solvent-dft-v2.zip) · [Sampling instructions and checksums](calculations/solvent_dft/README.md). The ZIP contains electronic energies and geometries for the neutral linkers in implicit DMF, fitted torsional models, and integration samples. These data are separate from the AIMNet2 trajectories.
 
 ## Run the analyses
 
-For the experimental and AIMNet2 analyses, create the environment and run:
+Start from an unpacked source release or a fresh clone. Two independent commands use different numerical environments. Neither calls a remote service.
+
+### Solvent DFT
+
+Download the [v2 data ZIP](https://github.com/wangchengxmu/hf-mol-crystallization-landscapes/releases/download/solvent-dft-v2/hf-mol-solvent-dft-v2.zip) to the repository root. Keep it compressed. With Python 3.10, run:
+
+```bash
+python -m pip install -r calculations/solvent_dft/requirements-sampling.txt
+python calculations/solvent_dft/reproduce.py hf-mol-solvent-dft-v2.zip --out dft-results --full --jobs 2
+```
+
+This checks the Gaussian records, refits the selected surfaces, reoptimizes target costs, regenerates the samples for all four linkers and verifies both populations per seed. Use a new results directory. Omit `--full` only to use saved samples. [Methods, assumptions and result files](calculations/solvent_dft/README.md).
+
+### Synthesis, uptake and reaction conditions
+
+The inputs for this part are distributed in the source tree. Use the pinned environment:
 
 ```bash
 conda env create -f environment.yml
@@ -23,10 +38,10 @@ conda activate hf-mol-landscapes
 python scripts/reproduce_all.py
 ```
 
-Results are written under `outputs/`. For the solvent-DFT integrations, use the [separate Python environment and commands](calculations/solvent_dft/README.md). Generating new torsional samples using the fitted surfaces does not require Gaussian, a GPU, or access to a computing cluster.
+Results are written under `outputs/`. Use [trial-level results](docs/trial_analysis.md) for linkage coordinates and acid distributions. [Scope and limitations](docs/reproducibility_scope.md) distinguishes supplied observations, intermediate inputs, fitted scores and sensitivity checks. Archived AIMNet2 scans are summarized separately; they are not the solvent-DFT results.
 
 ## Interpret the results
 
 For NTB and BTB the binary diffraction label means that the MOL product was detected; it does not establish phase purity. For BBC the positive label includes mixtures with the target-lattice signature. None of the 201 BTC conditions was assigned to the target layer. The resulting synthesis maps describe observed outcomes, not thermodynamic equilibrium phase boundaries.
 
-For the free-linker calculations, the target is the acute angle between the central molecular plane and the terminal O–C–O plane of one specified arm. The lowest electronic energy found at 51.4° and the fraction of torsional configurations within 51.4° ± 5° answer different questions. The latter is conditional on the fitted energy and angle models; it is not a predicted synthesis yield.
+For the free-linker calculations, the target is the acute angle between the central molecular plane and the terminal O–C–O plane of a specified arm. The lowest electronic energy found at 51.4° and the fraction of torsional configurations within 51.4° ± 5° answer different questions. A second integral requires all three arms to fall in the same band simultaneously. Each fraction is conditional on the fitted energy and angle models; it is not a predicted synthesis yield.

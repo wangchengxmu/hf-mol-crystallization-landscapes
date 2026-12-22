@@ -21,7 +21,7 @@ import figure4_base as base
 
 
 ROOT = Path(__file__).resolve().parents[2]
-base.DATA = ROOT / "outputs" / "linkage" / "activity_coordinate_reference_formulations.csv"
+base.DATA = ROOT / "outputs" / "trials" / "activity_coordinates.csv"
 OUTPUT = ROOT / "outputs" / "figure4"
 
 
@@ -1125,9 +1125,8 @@ def draw_positive_windows(fig, spec, frame: pd.DataFrame) -> None:
                 alpha=0.86,
                 zorder=4,
             )
-        regular = values[~low_mask]
-        if len(regular):
-            q05, q95 = np.quantile(regular, [0.05, 0.95])
+        if len(values):
+            q05, q95 = np.quantile(values, [0.05, 0.95])
             right.plot(
                 [q05, q95],
                 [y, y],
@@ -1325,6 +1324,8 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     frame = pd.read_csv(base.DATA)
+    frame = frame.loc[frame["system"].isin(base.SYSTEMS)].copy()
+    frame["desired"] = frame.analysis_positive.astype(int)
     plt.rcParams.update(
         {
             "font.family": "Arial",
@@ -1360,7 +1361,7 @@ def main() -> None:
     draw_positive_windows(fig, grid[2, 0], frame)
     draw_energy(fig.add_subplot(grid[2, 1]))
     blacken_gray_text(fig)
-    base_path = OUTPUT / "Figure_04_activity_reversibility_v43"
+    base_path = OUTPUT / "trial_linkage_coordinates"
     fig.savefig(base_path.with_suffix(".png"), dpi=600, facecolor="white")
     fig.savefig(base_path.with_suffix(".pdf"), facecolor="white")
     fig.savefig(base_path.with_suffix(".svg"), facecolor="white")
@@ -1376,7 +1377,7 @@ def main() -> None:
     coordinate_frame = frame[
         [
             "system",
-            "formulation_group_id",
+            "sample_id", "reaction_time_min", "linker_mM", "formulation_group_id",
             "desired",
             "formic_acid_M",
             "chi_L",

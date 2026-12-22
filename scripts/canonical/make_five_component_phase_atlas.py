@@ -1,19 +1,20 @@
-"""Construct a lossless atlas of the five-component formulation simplex.
+"""Construct a binned atlas of the five-component formulation simplex.
 
 Each formulation is a closed one-millilitre mixture, so the five dispensed
 fractions contain four independent degrees of freedom rather than five.  The
-atlas uses two outer coordinates (formic-acid and linker fractions).  At every
-outer coordinate, a ternary triangle resolves the normalized residual shares
-of water, Hf-precursor stock, and TEA stock:
+atlas uses explicit bins in two outer coordinates (formic-acid and linker
+fractions).  At every outer bin, a ternary triangle resolves the normalized
+residual shares of water, Hf-precursor stock, and TEA stock:
 
     r = 1 - f_FA - f_L
     (u_water, u_Hf, u_TEA) = (f_water, f_Hf, f_TEA) / r
 
-Together, the outer coordinate and a location inside its triangle reconstruct
-all five fractions exactly.  Model colour is the nested-grouped-CV ensemble
-mean probability.  Pale colour is retained for extrapolation so the plot has no
-artificial holes; support is encoded continuously by opacity and quantified
-from nearest-neighbour distance in standardized isometric log-ratio space.
+For each populated outer bin, the model colour is averaged over the distinct
+measured formic-acid/linker coordinate pairs in that bin.  This makes the
+background and the overlaid observations refer to the same outer-coordinate
+support.  Empty outer bins are retained as pale, dashed extrapolations.
+Support is encoded continuously by opacity and quantified from nearest-
+neighbour distance in standardized isometric log-ratio space.
 """
 
 from __future__ import annotations
@@ -163,6 +164,8 @@ def select_inner_parameters(
         random_state=seed,
     )
     splits = list(splitter.split(x, labels, groups))
+    if any(set(groups[train]) & set(groups[test]) for train, test in splits):
+        raise RuntimeError("Inner-fold recipe group leakage")
     rows = []
     for parameter_index, (c_value, gamma_value) in enumerate(PARAMETER_GRID):
         probabilities = np.full(len(labels), np.nan, dtype=float)
@@ -221,9 +224,11 @@ def choose_threshold(
     return threshold, best
 
 
-def model_audit(system: str) -> ModelAudit:
-    frame = load_system(system)
+def model_audit(system: str, frame=None, *, two_variable=False) -> ModelAudit:
+    frame = load_system(system) if frame is None else frame.copy()
     x = ilr_transform(frame[FRACTION_COLUMNS])
+    if two_variable:
+        x = np.log(frame[[OUTER_X, OUTER_Y]].to_numpy(dtype=float))
     labels = frame["binary_target"].to_numpy(dtype=int)
     groups = frame["formulation_group_id"].astype(str).to_numpy()
     weights = frame["formulation_weight"].to_numpy(dtype=float)
@@ -239,8 +244,12 @@ def model_audit(system: str) -> ModelAudit:
             shuffle=True,
             random_state=20260727 + repeat,
         )
+        fold_assignment = np.full(len(frame), -1)
         repeat_probability = np.full(len(frame), np.nan, dtype=float)
         for fold, (train, test) in enumerate(splitter.split(x, labels, groups)):
+            if set(groups[train]) & set(groups[test]) or np.any(fold_assignment[test] != -1):
+                raise RuntimeError("Duplicate held-out row or recipe group leakage")
+            fold_assignment[test] = fold
             c_value, gamma_value, inner_auc = select_inner_parameters(
                 x[train],
                 labels[train],
@@ -292,6 +301,8 @@ def model_audit(system: str) -> ModelAudit:
                 "repeat_selected_threshold": threshold,
             }
         )
+        frame[f"fold_{repeat}"] = fold_assignment
+        frame[f"heldout_score_{repeat}"] = repeat_probability
         probability_sum += repeat_probability
         probability_count += 1
 
@@ -335,6 +346,10 @@ def ensemble_predict(
     )
     mean = probabilities.mean(axis=0)
     standard_deviation = probabilities.std(axis=0, ddof=1)
+    return mean, standard_deviation, support_strength_at(audit, x)
+
+
+def support_strength_at(audit: ModelAudit, x: np.ndarray) -> np.ndarray:
     support_mean = np.asarray(audit.frame.attrs["support_mean"], dtype=float)
     support_scale = np.asarray(audit.frame.attrs["support_scale"], dtype=float)
     scaled = (x - support_mean) / support_scale
@@ -342,7 +357,7 @@ def ensemble_predict(
     distance = nearest.kneighbors(scaled)[0][:, 0]
     ratio = distance / max(audit.support_threshold, 1e-9)
     support_strength = np.exp(-(ratio**2.2))
-    return mean, standard_deviation, support_strength
+    return support_strength
 
 
 def triangle_grid(levels: int = TRIANGLE_LEVELS) -> np.ndarray:
@@ -396,6 +411,7 @@ def grouped_observations(audit: ModelAudit) -> pd.DataFrame:
     frame = audit.frame.copy()
     aggregation: dict[str, object] = {
         **{column: "first" for column in FRACTION_COLUMNS},
+        "sample_id": lambda x: "|".join(x),
         "binary_target": "mean",
     }
     if audit.system == "BBC":
@@ -403,7 +419,7 @@ def grouped_observations(audit: ModelAudit) -> pd.DataFrame:
             sorted(set(values.astype(str)))
         )
     grouped = (
-        frame.groupby("formulation_group_id", as_index=False)
+        frame.groupby(["formulation_group_id", "formic_acid_M", "linker_mM", "reaction_time_min"], as_index=False)
         .agg(aggregation)
         .reset_index(drop=True)
     )
@@ -418,6 +434,71 @@ def grouped_observations(audit: ModelAudit) -> pd.DataFrame:
     grouped["hf_share"] = grouped["hf_fraction"] / residual
     grouped["tea_share"] = grouped["tea_fraction"] / residual
     return grouped
+
+
+def outer_bin_prediction(
+    audit: ModelAudit,
+    groups: pd.DataFrame,
+    x_index: int,
+    y_index: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    """Average a ternary score surface over measured outer-coordinate support.
+
+    A populated tile is evaluated at every distinct measured formic-acid/linker
+    fraction pair assigned to the tile.  The displayed mean and dispersion are
+    then taken over both model members and those measured outer-coordinate
+    pairs.  Empty tiles use the historical anchor as an explicitly marked
+    extrapolation so that the atlas remains geometrically complete.
+    """
+    subset = groups.loc[
+        groups["x_anchor"].eq(x_index) & groups["y_anchor"].eq(y_index)
+    ]
+    pairs = subset[[OUTER_X, OUTER_Y]].drop_duplicates()
+    if pairs.empty:
+        query = composition_query(
+            float(X_ANCHORS[x_index]),
+            float(Y_ANCHORS[y_index]),
+            TRIANGLE_POINTS,
+        )
+        mean, standard_deviation, support = ensemble_predict(audit, query)
+        return mean, standard_deviation, support, 0
+
+    means = []
+    variances = []
+    supports = []
+    for row in pairs.itertuples(index=False):
+        query = composition_query(float(row[0]), float(row[1]), TRIANGLE_POINTS)
+        mean, standard_deviation, support = ensemble_predict(audit, query)
+        means.append(mean)
+        variances.append(standard_deviation**2)
+        supports.append(support)
+    mean_array = np.vstack(means)
+    variance_array = np.vstack(variances)
+    combined_mean = mean_array.mean(axis=0)
+    combined_second_moment = (variance_array + mean_array**2).mean(axis=0)
+    combined_deviation = np.sqrt(
+        np.maximum(combined_second_moment - combined_mean**2, 0.0)
+    )
+    combined_support = np.vstack(supports).mean(axis=0)
+    return combined_mean, combined_deviation, combined_support, len(pairs)
+
+
+def format_concentration_range(values: pd.Series, unit: str) -> str:
+    """Format the observed concentration range assigned to one outer bin."""
+    clean = values.dropna().to_numpy(dtype=float)
+    if len(clean) == 0:
+        return "not\nsampled"
+    low = float(np.min(clean))
+    high = float(np.max(clean))
+    if unit == "M":
+        low_text = f"{low:.2g}"
+        high_text = f"{high:.2g}"
+    else:
+        low_text = f"{low:.1f}"
+        high_text = f"{high:.1f}"
+    if np.isclose(low, high, rtol=0.0, atol=1e-9):
+        return low_text
+    return f"{low_text}\N{EN DASH}\n{high_text}"
 
 
 def format_linker_concentration(system: str, fraction: float) -> str:
@@ -533,18 +614,18 @@ def plot_atlas_panel(
     local_xy = barycentric_xy(TRIANGLE_POINTS)
     cmap_norm = mcolors.Normalize(0.0, 1.0)
 
-    for x_index, formic_fraction in enumerate(X_ANCHORS):
-        for y_index, linker_fraction in enumerate(Y_ANCHORS):
+    for x_index in range(len(X_ANCHORS)):
+        for y_index in range(len(Y_ANCHORS)):
             center_x = float(x_index)
             center_y = float(y_index)
-            query = composition_query(
-                formic_fraction,
-                linker_fraction,
-                TRIANGLE_POINTS,
+            mean, standard_deviation, support, n_outer_pairs = outer_bin_prediction(
+                audit, groups, x_index, y_index
             )
-            mean, standard_deviation, support = ensemble_predict(audit, query)
             base_rgba = PROBABILITY_CMAP(cmap_norm(mean))
-            base_rgba[:, 3] = 0.20 + 0.80 * support
+            if n_outer_pairs:
+                base_rgba[:, 3] = 0.20 + 0.80 * support
+            else:
+                base_rgba[:, 3] = 0.05 + 0.16 * support
             coordinates = (
                 local_xy * triangle_scale
                 + np.asarray([center_x, center_y], dtype=float)
@@ -562,7 +643,7 @@ def plot_atlas_panel(
             boundary = TERNARY_VERTICES * triangle_scale + np.asarray(
                 [center_x, center_y]
             )
-            median_support = float(np.median(support))
+            median_support = float(np.median(support)) if n_outer_pairs else 0.0
             axis.add_patch(
                 Polygon(
                     boundary,
@@ -576,16 +657,16 @@ def plot_atlas_panel(
                     zorder=4,
                 )
             )
-            if show_extrapolation_text and median_support < 0.15:
+            if show_extrapolation_text and n_outer_pairs == 0:
                 axis.text(
                     center_x,
                     center_y,
-                    "extrap.",
+                    "outer bin\nunsampled",
                     ha="center",
                     va="center",
                     fontsize=5.4,
                     color="#606A6E",
-                    rotation=18,
+                    rotation=0,
                     zorder=5,
                 )
             if (
@@ -613,11 +694,16 @@ def plot_atlas_panel(
 
     if concentration_only:
         x_labels = [
-            f"{fraction * FA_STOCK_M[system]:.2g}" for fraction in X_ANCHORS
+            format_concentration_range(
+                groups.loc[groups["x_anchor"].eq(index), "formic_acid_M"], "M"
+            )
+            for index in range(len(X_ANCHORS))
         ]
         y_labels = [
-            f"{format_linker_concentration(system, fraction)}"
-            for fraction in Y_ANCHORS
+            format_concentration_range(
+                groups.loc[groups["y_anchor"].eq(index), "linker_mM"], "mM"
+            )
+            for index in range(len(Y_ANCHORS))
         ]
     else:
         x_labels = [
@@ -782,15 +868,19 @@ def make_common_support_sensitivity(
     nearby experiments.
     """
 
+    x = ilr_transform(samples)
     support_by_system = {
-        system: ensemble_predict(audit, samples)[2]
+        system: support_strength_at(audit, x)
         for system, audit in audits.items()
     }
     minimum_common_support = np.min(
         np.vstack([support_by_system[system] for system in SYSTEMS]),
         axis=0,
     )
-    x = ilr_transform(samples)
+    positive = {
+        system: np.vstack([model.predict_proba(x)[:, 1] >= .5 for model in audit.fitted_models])
+        for system, audit in audits.items()
+    }
     rows = []
     for threshold in (0.00, 0.02, 0.05, 0.10, 0.20, 0.35):
         mask = minimum_common_support >= threshold
@@ -798,13 +888,7 @@ def make_common_support_sensitivity(
         if retained == 0:
             continue
         for system, audit in audits.items():
-            predictions = np.vstack(
-                [
-                    model.predict_proba(x[mask])[:, 1]
-                    for model in audit.fitted_models
-                ]
-            )
-            fractions = (predictions >= 0.5).mean(axis=1)
+            fractions = positive[system][:, mask].mean(axis=1)
             rows.append(
                 {
                     "system": system,
@@ -1543,6 +1627,7 @@ def write_outputs(
     metric_rows = []
     parameter_rows = []
     oof_rows = []
+    outer_bin_rows = []
     for system, audit in audits.items():
         metric_rows.append(audit.repeat_metrics)
         parameter_rows.append(audit.selected_parameters)
@@ -1553,6 +1638,8 @@ def write_outputs(
                 "binary_target",
                 "formulation_weight",
                 *FRACTION_COLUMNS,
+                *[f"fold_{i}" for i in range(OUTER_REPEATS)],
+                *[f"heldout_score_{i}" for i in range(OUTER_REPEATS)],
             ]
         ].copy()
         table.insert(0, "system", system)
@@ -1560,12 +1647,19 @@ def write_outputs(
             audit.mean_oof_probability
         )
         oof_rows.append(table)
+        grouped = grouped_observations(audit)
+        grouped.insert(0, "system", system)
+        grouped["outer_bin_measured"] = True
+        outer_bin_rows.append(grouped)
     metrics = pd.concat(metric_rows, ignore_index=True)
     parameters = pd.concat(parameter_rows, ignore_index=True)
     predictions = pd.concat(oof_rows, ignore_index=True)
     metrics.to_csv(OUTPUT / "nested_grouped_validation_repeats.csv", index=False)
     parameters.to_csv(OUTPUT / "nested_selected_hyperparameters.csv", index=False)
     predictions.to_csv(OUTPUT / "nested_grouped_oof_predictions.csv", index=False)
+    pd.concat(outer_bin_rows, ignore_index=True).to_csv(
+        OUTPUT / "measured_outer_bin_assignments.csv", index=False
+    )
     common_summary.to_csv(
         OUTPUT / "common_composition_model_positive_fraction.csv", index=False
     )
@@ -1620,7 +1714,10 @@ def write_outputs(
         "model": {
             "features": FRACTION_COLUMNS,
             "representation": "isometric log-ratio",
-            "classifier": "RBF support-vector classifier with probability output",
+            "classifier": (
+                "RBF support-vector classifier; the plotted outcome score is the "
+                "ensemble mean of the model probability outputs"
+            ),
             "validation": (
                 f"{OUTER_REPEATS} repeats of {OUTER_FOLDS}-fold outer "
                 f"StratifiedGroupKFold; {INNER_FOLDS}-fold grouped "
@@ -1635,6 +1732,15 @@ def write_outputs(
             "space": "standardized isometric log-ratio coordinates",
             "reference": "95th percentile leave-one-unique-composition NN distance",
             "display": "continuous opacity; extrapolation is pale, not blank",
+        },
+        "atlas_outer_bins": {
+            "assignment": "nearest fixed fraction anchor",
+            "populated_tile_background": (
+                "ensemble outcome score averaged over distinct measured formic-acid/"
+                "linker fraction pairs assigned to the tile"
+            ),
+            "empty_tile_background": "pale dashed extrapolation at the fixed anchor",
+            "audit_table": "measured_outer_bin_assignments.csv",
         },
     }
     (OUTPUT / "atlas_metadata.json").write_text(
